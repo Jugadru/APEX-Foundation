@@ -1,0 +1,16 @@
+{
+  "contract": "core2-fast-artifact-receipt.v1",
+  "repository": "Jugadru/APEX-Simulation",
+  "scope": "CORE2_FAST_PR",
+  "revision": "67acfce84208dae53e09594e0fb2559b2070b8bc",
+  "base": "f47472b7d8a20f1218204cc8d57536662e264464",
+  "merge": "cba5d282ab4269c13d8d12334d2bd557ebb1ea51",
+  "tree": "64b246864c6c8a039877ce16e62df40f3c0793c2",
+  "pr": 200,
+  "run_id": 46079911766,
+  "attempt": 1,
+  "artifact_id": 15236189875,
+  "size_bytes": 15151,
+  "sha256": "3704a1ae603c8c1efd1e462a22f542bb3d6281be640d0fa6991aaedcbe0f55bd",
+  "test_count": 6
+}
