@@ -39,7 +39,7 @@ class Core2ArchiveTests(unittest.TestCase):
                         {"status":"PASS","cases":4,"total_ticks":2000})})
         self.write()
 
-    def write(self, extra=(), prefix=m.PREFIX, directories=()):
+    def write(self, extra=(), prefix=m.PREFIX, directories=(), sidecars=()):
         with zipfile.ZipFile(self.path, "w", compression=zipfile.ZIP_DEFLATED) as z:
             with warnings.catch_warnings():
                 warnings.simplefilter("ignore", UserWarning)
@@ -47,6 +47,8 @@ class Core2ArchiveTests(unittest.TestCase):
                     z.writestr(name, b"")
                 for name,data in list(self.files.items())+list(extra):
                     z.writestr(prefix+name,data)
+                for name,data in sidecars:
+                    z.writestr(name,data)
         raw=self.path.read_bytes()
         self.receipt.update(size_bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())
 
@@ -82,6 +84,34 @@ class Core2ArchiveTests(unittest.TestCase):
             self.write(prefix="", extra=[(name, b"x")])
             with self.assertRaises(ValueError):
                 self.check()
+
+    def test_producer_root_sidecars(self):
+        self.write(directories=("qa/", "qa/stabilization_0667/"),
+                   sidecars=[("godot-import.log", b"APEX_CI_IMPORT_PASS\n"),
+                             ("qa/stabilization_0667/pitwall_1600.png", b"fixture bytes"),
+                             ("qa/quality_0923/center_demo.png", b"fixture bytes"),
+                             ("qa/smart_graphics_0923/demo.png", b"fixture bytes")])
+        self.assertEqual(self.check()["verified_test_logs"], 5)
+
+    def test_unknown_sidecars_and_evidence_aliases_rejected(self):
+        for name in ("fast-plan.tsv", "premerge-receipt.json", "qa/unknown.png",
+                     "qa/quality_0923/center_demo.exe", "qa/smart_graphics_0923/../x.png",
+                     "godot-import.log/child"):
+            self.write(sidecars=[(name, b"unexpected")])
+            with self.assertRaises(ValueError):
+                self.check()
+
+    def test_sidecar_crc_even_after_outer_rehash(self):
+        # ZIP_STORED gives a deterministic byte mutation without changing lengths.
+        with zipfile.ZipFile(self.path, "w", compression=zipfile.ZIP_STORED) as z:
+            for name,data in self.files.items():
+                z.writestr(m.PREFIX+name,data)
+            z.writestr("godot-import.log", b"SIDECAR_UNIQUE_MARKER")
+        raw=self.path.read_bytes().replace(b"SIDECAR_UNIQUE_MARKER", b"SIDECAR_UNIQUE_MARKEX", 1)
+        self.path.write_bytes(raw)
+        self.receipt.update(size_bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())
+        with self.assertRaises((ValueError,zipfile.BadZipFile)):
+            self.check()
 
     def test_external_identity(self):
         for change in ({"base":"e"*40},{"run_id":4},{"sha256":"f"*64},{"test_count":6},

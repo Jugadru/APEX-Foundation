@@ -18,6 +18,9 @@ PREFIX = "ci-results/"
 SHA = re.compile(r"[0-9a-f]{40}\Z")
 ROW = re.compile(r"[A-Za-z0-9_-]+\.gd\|[A-Za-z0-9_ .:-]{3,120}\Z")
 SAFE = re.compile(r"(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\Z")
+# Sidecars are explicitly listed in the pinned producer's upload-artifact step.
+SIDECAR = re.compile(r"(?:godot-import\.log|qa/stabilization_0667/pitwall_(?:1600|1920)\.png|qa/quality_0923/center_[A-Za-z0-9_.-]*\.png|qa/smart_graphics_0923/[A-Za-z0-9_.-]+\.png)\Z")
+SIDECAR_DIRS = {"qa", "qa/stabilization_0667", "qa/quality_0923", "qa/smart_graphics_0923"}
 BAD = re.compile(r"(^ERROR:|SCRIPT ERROR:|Parse Error:)", re.I | re.M)
 ALWAYS = {
     "apex_lab_track_smoke.gd": "APEX_LAB_TRACK_PASS",
@@ -34,10 +37,12 @@ def require(ok, message):
 
 
 def read_archive(raw):
-    """Support either archive root layout, never extract or accept mixed roots."""
+    """Support producer sidecars without mixing evidence roots or extracting."""
     result = {}
     directories = set()
     seen = set()
+    original_files = set()
+    original_dirs = set()
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
         entries = archive.infolist()
         require(1 <= len(entries) <= MAX_MEMBERS, "archive member count")
@@ -51,8 +56,14 @@ def read_archive(raw):
                     and all(p not in (".", "..") for p in path.split("/"))
                     and name not in seen, "unsafe or duplicate archive member: " + repr(name)[:160])
             seen.add(name)
-            require(not wrapped or name.startswith(PREFIX), "mixed archive roots: " + repr(name)[:160])
-            relative = name[len(PREFIX):] if wrapped else name
+            sidecar = wrapped and not name.startswith(PREFIX)
+            if sidecar:
+                require((directory and path in SIDECAR_DIRS)
+                        or (not directory and SIDECAR.fullmatch(name)),
+                        "mixed archive roots: " + repr(name)[:160])
+            relative = name[len(PREFIX):] if wrapped and not sidecar else name
+            # Track raw paths as well as normalized evidence paths.
+            (original_dirs if directory else original_files).add(path)
             mode = stat.S_IFMT(info.external_attr >> 16)
             require(not info.flag_bits & 1
                     and info.compress_type in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED)
@@ -67,11 +78,19 @@ def read_archive(raw):
                 data = member.read(MAX_MEMBER + 1)
             require(len(data) == info.file_size and len(data) <= MAX_MEMBER
                     and (zlib.crc32(data) & 0xffffffff) == info.CRC, "member integrity")
+            # Sidecars are byte/CRC checked but cannot supply FAST evidence.
+            if sidecar:
+                continue
             if directory:
                 directories.add(relative.rstrip("/"))
             else:
                 require(relative and relative not in result, "duplicate normalized member")
                 result[relative] = data
+        require(not (original_files & original_dirs), "raw file/directory collision")
+        for name in original_files | original_dirs:
+            parts = name.split("/")
+            require(not any("/".join(parts[:i]) in original_files for i in range(1, len(parts))),
+                    "raw file used as parent directory")
         require(not (set(result) & directories), "file/directory collision")
         for name in set(result) | directories:
             parts = name.split("/")
