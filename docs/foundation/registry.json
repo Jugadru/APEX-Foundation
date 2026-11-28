@@ -273,7 +273,8 @@
       ],
       "entrypoints": [
         "tools/apex_evidence.py",
-        "tools/apex_native_evidence.py"
+        "tools/apex_native_evidence.py",
+        "tools/apex_core2_archive.py"
       ]
     },
     {
@@ -1955,6 +1956,10 @@
     },
     {
       "id": "native-artifact-receipt.v1",
+      "status": "active"
+    },
+    {
+      "id": "core2-fast-artifact-receipt.v1",
       "status": "active"
     }
   ]

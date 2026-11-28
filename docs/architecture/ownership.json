@@ -778,6 +778,17 @@
       "scope": "metadata",
       "state": "PROPOSED_BINDING",
       "note": "Local immutable ZIP consistency audit, not a signed or live attestation; first scope isolated Hyper longitudinal fixture"
+    },
+    {
+      "id": "core2-fast-artifact-receipt.v1",
+      "steward": "evidence-center",
+      "consumers": [
+        "foundation",
+        "core2"
+      ],
+      "scope": "metadata",
+      "state": "PROPOSED_BINDING",
+      "note": "Local consistency of exact Core 2 PR FAST artifact, not merge authorization or live CI attestation"
     }
   ]
 }

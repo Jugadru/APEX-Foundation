@@ -7,3 +7,9 @@ Example observed receipt: `hyper-native-receipt.example.json`, native run 461387
     python3 tools/apex_native_evidence.py docs/evidence/hyper-native-receipt.example.json /path/to/archive.zip --revision 67c0f449e31e181a8bcbc8d47040d799463b3cd5
 
 Nine synthetic regression tests cover byte integrity, bounds, CRC, duplicate and unknown members, scope and revision mismatch, native marker and parameter mismatch, gateway isolation. Existing contracts and evidence catalog remain unchanged. Further candidate work: actual archived artifact verification, Core 2 FAST receipt format, Foundation archive integrity without unsupported identity claims, and scoped cross-producer reporting. Do not promote or merge before exact native artifact evidence and full Foundation CI. Rollback revert independently.
+
+## Core 2 FAST PR archive
+
+Same explicit CLI, separate closed receipt `core2-fast-artifact-receipt.v1`. Verify the existing producer's `ci-results/` archive: exact PR/base/head/merge/tree/run/attempt, preflight and final receipt equality, planned and executed fixture sets, five invariant markers, every recorded fixture log SHA-256 and engine-error scan, LAB report 4 cases/2000 ticks. Bounds: 32 MiB compressed, 16 MiB/member, 64 MiB total, 200 members. No extraction or execution; CRC is checked for all accepted members. No claim of live identity, source checkout, benchmark improvement or authorization to merge. Example metadata from CI run 46079911766 and artifact 15236189875; raw archive verification by this new verifier NOT_RUN. Nine synthetic regressions. Foundation-specific format remains pending.
+
+    python3 tools/apex_native_evidence.py docs/evidence/core2-fast-receipt.example.json /path/to/archive.zip --revision 67acfce84208dae53e09594e0fb2559b2070b8bc
