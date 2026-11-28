@@ -8,6 +8,34 @@ on:
 permissions:
   contents: read
 jobs:
+  vehicle-staging:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Download and import the pinned experimental vehicles
+        shell: bash
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          archive="$RUNNER_TEMP/godot.zip"
+          runtime="$RUNNER_TEMP/vehicle-staging-runtime"
+          project="$RUNNER_TEMP/vehicle-staging-project"
+          curl --fail --location --proto '=https' --tlsv1.2 --retry 2 --max-time 180 \
+            'https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip' -o "$archive"
+          echo "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  $archive" | sha256sum -c -
+          unzip -q "$archive" -d "$runtime"
+          godot="$runtime/Godot_v4.7.2-stable_linux.x86_64"
+          python3 tools/apex_vehicle_staging.py "$project"
+          cp tools/vehicle_staging_grid.gd "$project/"
+          "$godot" --headless --path "$project" --editor --import
+          "$godot" --headless --path "$project" --script verify_assets.gd
+          "$godot" --headless --path "$project" --script vehicle_staging_grid.gd
   contracts:
     runs-on: ubuntu-latest
     timeout-minutes: 5

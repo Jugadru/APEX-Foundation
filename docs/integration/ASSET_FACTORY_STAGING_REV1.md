@@ -2,9 +2,9 @@
 
 ## Escopo
 
-A Foundation pode validar os seis GLBs PBR originais reconstruídos em staging sem depender de uma release publicada. Não é promoção, pin oficial de runtime, nem aprovação assinada. A PR do Asset Factory [#17](https://github.com/Jugadru/apex-asset-factory/pull/17) permanece draft, HEAD `e99d92c9f561fb85a4a1cfbd17fcb31deb50521b`. O atlas UV2 continua bloqueado; não se altera o registry nem a versão Foundation.
+A Foundation pode baixar e validar os seis GLBs PBR originais reconstruídos em staging. O pacote é fixado à [PR #17 do Asset Factory](https://github.com/Jugadru/apex-asset-factory/pull/17), revisão `e99d92c9f561fb85a4a1cfbd17fcb31deb50521b`. Seu uso é experimental e opt-in.
 
-Pacote local entregue ao proprietário: `APEX_FOUNDATION_ASSETS_STAGING_REV1.zip` (4.839.601 bytes). SHA-256 `7361c1b21e3825366d97c5221df253284c84fe2f80d20d0be327f9847f6397da`. Manifesto SHA-256 `880d76f8582a90e098e7ecd31701a1bc9ed1d5c5739615504753d11a11b05ab3`. Os bytes não estão hospedados neste repositório; o proprietário deve fornecer o ZIP local. O pacote contém GLBs, perfis de importação, projeto Godot isolado, verificadores e evidências. Não baixar automaticamente, não extrair em checkout de jogo, não substituir assets aprovados.
+[Download do ZIP de staging](https://github.com/Jugadru/apex-asset-factory/releases/download/staging-foundation-rev1/APEX_FOUNDATION_ASSETS_STAGING_REV1.zip). O proprietário autorizou a redistribuição pública dos seis GLBs e das texturas deste pacote. O ZIP tem 4.839.601 bytes e SHA-256 `7361c1b21e3825366d97c5221df253284c84fe2f80d20d0be327f9847f6397da`. O manifesto tem SHA-256 `880d76f8582a90e098e7ecd31701a1bc9ed1d5c5739615504753d11a11b05ab3`.
 
 | ID (assets/<ID>/asset.glb) | Triângulos | LODs nativos | SHA-256 |
 |---|---:|---:|---|
@@ -15,7 +15,7 @@ Pacote local entregue ao proprietário: `APEX_FOUNDATION_ASSETS_STAGING_REV1.zip
 | gt_LOD2 | 4904 | 53 | 160b628e107e25cb579e676837955e70936323ee04e0fdeec7a92490018e40d6 |
 | endurance_LOD0 | 15116 | 123 | 86074d15582511c048d459c2761d19587eb3bb32bfba63dcd5ffc36491689adc |
 
-Proveniência: geometria original procedimental regenerada de blobs verificados; PBR/UV0 por adaptador experimental local. Não corresponde byte a byte ao artefato histórico v0.3.0.2. Texturas 256px (inclusive GT LOD2, diferente da variante histórica 512px). Nenhuma textura externa. Licença declarada ORIGINAL pela fonte; revisão de direitos e assinatura de promoção ainda pendentes.
+Proveniência: geometria original procedimental regenerada de blobs verificados; PBR/UV0 por adaptador experimental local. Não corresponde byte a byte ao artefato histórico v0.3.0.2. Texturas 256px (inclusive GT LOD2, diferente da variante histórica 512px). Nenhuma textura externa. Licença declarada ORIGINAL pela fonte; a autorização de redistribuição cobre este pacote experimental. A assinatura de promoção segue pendente.
 
 ## Validação observada em 28/11/2026
 
@@ -28,10 +28,19 @@ Proveniência: geometria original procedimental regenerada de blobs verificados;
 
 ## Consumo opt-in
 
-Verificar SHA do ZIP antes de extrair manualmente em workspace novo, isolado. Verificar manifesto contra o hash acima e executar no workspace:
+A partir do checkout da Foundation, com Python 3.10+ e Godot 4.7.2 no PATH:
+
 ```sh
-python3 verify_bundle.py .
-/caminho/Godot_v4.7.2-stable_linux.x86_64 --headless --path . --editor --import
-/caminho/Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script verify_assets.gd
+project="$(mktemp -d)/vehicle-staging-rev1"
+python3 tools/apex_vehicle_staging.py "$project"
+cp tools/vehicle_staging_grid.gd "$project/"
+godot --headless --path "$project" --editor --import
+godot --headless --path "$project" --script verify_assets.gd
+godot --headless --path "$project" --script vehicle_staging_grid.gd
 ```
-Registrar os receipts de cada consumidor. Não repinar registry, não importar automaticamente no jogo, não contornar revisão ou assinatura. Rollback: descartar workspace de staging. Esta proposta só documenta o handoff local; não publica binários, não altera código esportivo, não autoriza merge ou release.
+
+O instalador verifica o ZIP, o manifesto e cada GLB antes de gravar o projeto da versão selecionada. Use `--bundle /caminho/para/o.zip` para reinstalar a partir de uma cópia local com o mesmo hash. O job `vehicle-staging` executa o download e a importação nativa a partir do SHA candidato.
+
+Para medir e capturar a grade com o renderizador Compatibility, execute `godot --path "$project" --resolution 1280x720 --disable-vsync --script vehicle_staging_grid.gd -- 4 /caminho/grade.png`. O argumento aceita de uma a quatro cópias da matriz de seis veículos e registra 120 frames após 20 frames de aquecimento.
+
+Para atualizar, instale cada revisão candidata em um diretório novo e só a selecione após a validação. Para reverter, volte ao diretório da revisão anteriormente validada ou descarte o diretório experimental e reinstale o ZIP fixado. O ambiente e o registry de produção ficam fora desse fluxo.
