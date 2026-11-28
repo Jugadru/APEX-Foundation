@@ -1,0 +1,13 @@
+{
+  "contract": "foundation-ci-artifact-receipt.v1",
+  "repository": "Jugadru/APEX-Foundation",
+  "revision": "8d5cb1061cb6f1405f09cddd63d5de80a16d9913",
+  "run_id": 46140346452,
+  "attempt": 1,
+  "test_count": 163,
+  "scope": "FOUNDATION_PYTHON310",
+  "artifact_id": 15261639026,
+  "size_bytes": 5763,
+  "sha256": "05d96b0e5ec6a02c2a3fae6411964ef88c3af81e636a616735c754f8111de7c3",
+  "python": "3.10.22"
+}

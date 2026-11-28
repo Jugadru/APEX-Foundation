@@ -789,6 +789,16 @@
       "scope": "metadata",
       "state": "PROPOSED_BINDING",
       "note": "Local consistency of exact Core 2 PR FAST artifact, not merge authorization or live CI attestation"
+    },
+    {
+      "id": "foundation-ci-artifact-receipt.v1",
+      "steward": "evidence-center",
+      "consumers": [
+        "foundation"
+      ],
+      "scope": "metadata",
+      "state": "PROPOSED_BINDING",
+      "note": "Legacy Foundation archive byte and test-log consistency; revision is externally supplied, not embedded or authenticated"
     }
   ]
 }

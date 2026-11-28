@@ -29,6 +29,9 @@ def verify(receipt, archive_path, revision, schemas):
     if isinstance(receipt, dict) and receipt.get("contract") == "core2-fast-artifact-receipt.v1":
         from apex_core2_archive import verify as verify_core2
         return verify_core2(receipt, archive_path, revision, schemas)
+    if isinstance(receipt, dict) and receipt.get("contract") == "foundation-ci-artifact-receipt.v1":
+        from apex_foundation_archive import verify as verify_foundation
+        return verify_foundation(receipt, archive_path, revision, schemas)
     registry.check(receipt, schemas["native-artifact-receipt.v1"])
     if not isinstance(revision, str) or not hyper.SHA.fullmatch(revision) or revision != receipt["revision"]:
         raise ValueError("expected exact matching revision")
