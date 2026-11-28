@@ -1,10 +1,10 @@
 {
-  "foundation_version": "0.7.1",
+  "foundation_version": "0.8.0",
   "modules": [
     {
       "id": "foundation",
       "name": "APEX Foundation",
-      "version": "0.7.1",
+      "version": "0.8.0",
       "maturity": "experimental",
       "state_owner": "Shared metadata only",
       "dependencies": [],
@@ -239,7 +239,7 @@
     {
       "id": "configuration-management",
       "name": "Configuration Management",
-      "version": "0.2.2",
+      "version": "0.8.0",
       "maturity": "experimental",
       "state_owner": "Offline typed configuration metadata, never live engine configuration",
       "dependencies": [
@@ -248,13 +248,15 @@
         "content-registry"
       ],
       "entrypoints": [
-        "tools/apex_config.py"
+        "tools/apex_config.py",
+        "tools/apex_native_config.py",
+        "tools/apex_native_isolation.py"
       ]
     },
     {
       "id": "persistence-management",
       "name": "Persistence & Migration",
-      "version": "0.3.0",
+      "version": "0.8.0",
       "maturity": "experimental",
       "state_owner": "Fixture manifests, migration and recovery plans; no live save authority",
       "dependencies": [
@@ -262,7 +264,8 @@
         "configuration-management"
       ],
       "entrypoints": [
-        "tools/apex_persistence.py"
+        "tools/apex_persistence.py",
+        "tools/apex_saveguard_evidence.py"
       ]
     },
     {
@@ -285,7 +288,7 @@
     {
       "id": "integration-gateway",
       "name": "Foundation Ecosystem Integration",
-      "version": "0.7.1",
+      "version": "0.8.0",
       "maturity": "experimental",
       "state_owner": "Offline SDK, gateway and adoption planning; no native runtime authority",
       "dependencies": [
@@ -1621,6 +1624,24 @@
       "restrictions": [
         "No native execution, rights grant, import, identity migration or runtime adoption"
       ]
+    },
+    {
+      "id": "config.native-inspect",
+      "module": "configuration-management",
+      "version": "1.0.0",
+      "inputs": [
+        "Explicit local exact consumer checkout"
+      ],
+      "outputs": [
+        "Scoped declared project settings and verified source identity"
+      ],
+      "method": "python3 tools/apex_native_config.py CONSUMER --source-root CHECKOUT",
+      "permissions": [
+        "read.local"
+      ],
+      "restrictions": [
+        "No runtime configuration changes, inferred defaults, save access or execution"
+      ]
     }
   ],
   "compatibility": [
@@ -1999,6 +2020,14 @@
     },
     {
       "id": "historical-provenance.v1",
+      "status": "active"
+    },
+    {
+      "id": "native-config-reference.v1",
+      "status": "active"
+    },
+    {
+      "id": "saveguard-native-pair.v1",
       "status": "active"
     }
   ]

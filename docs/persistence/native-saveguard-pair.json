@@ -1,0 +1,11 @@
+{
+  "contract": "saveguard-native-pair.v1",
+  "repository": "Jugadru/APEX-Simulation",
+  "baseline_revision": "9dfc18de49083260b1a9524513b415e1551fdabf",
+  "candidate_revision": "561b19d105b3c1c4d19254ee158538095bf5b30f",
+  "producer_workflow_blob": "f9d9dde2bd9e94dfb9f91799a27fc5185cf90a7d",
+  "producer_script_blob": "5b9987ae1e0540543a7b9f96e4b9c45dd9435384",
+  "godot_version": "4.7.2",
+  "scope": "CORE2_GENERATED_FIXTURES_ONLY",
+  "runtime_adoption": "BLOCKED"
+}

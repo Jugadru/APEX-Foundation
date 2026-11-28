@@ -3390,5 +3390,175 @@
       "blocked_reasons"
     ],
     "additionalProperties": false
+  },
+  "native-config-reference.v1": {
+    "type": "object",
+    "properties": {
+      "contract": {
+        "type": "string",
+        "enum": [
+          "native-config-reference.v1"
+        ]
+      },
+      "entries": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "consumer": {
+              "type": "string",
+              "enum": [
+                "core2",
+                "hyper"
+              ]
+            },
+            "repository": {
+              "type": "string",
+              "enum": [
+                "Jugadru/APEX-Simulation",
+                "Jugadru/APEX-Hyper-Engine"
+              ]
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "[0-9a-f]{40}"
+            },
+            "path": {
+              "type": "string",
+              "enum": [
+                "project.godot",
+                "game/project.godot"
+              ]
+            },
+            "git_blob": {
+              "type": "string",
+              "pattern": "[0-9a-f]{40}"
+            },
+            "settings": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "pattern": "[a-zA-Z0-9_./-]+"
+                  },
+                  "literal": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "key",
+                  "literal"
+                ],
+                "additionalProperties": false
+              },
+              "uniqueItems": true
+            },
+            "usage": {
+              "type": "string",
+              "enum": [
+                "READ_ONLY"
+              ]
+            },
+            "runtime_adoption": {
+              "type": "string",
+              "enum": [
+                "BLOCKED"
+              ]
+            }
+          },
+          "required": [
+            "consumer",
+            "repository",
+            "revision",
+            "path",
+            "git_blob",
+            "settings",
+            "usage",
+            "runtime_adoption"
+          ],
+          "additionalProperties": false
+        },
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "contract",
+      "entries"
+    ],
+    "additionalProperties": false
+  },
+  "saveguard-native-pair.v1": {
+    "type": "object",
+    "properties": {
+      "contract": {
+        "type": "string",
+        "enum": [
+          "saveguard-native-pair.v1"
+        ]
+      },
+      "repository": {
+        "type": "string",
+        "enum": [
+          "Jugadru/APEX-Simulation"
+        ]
+      },
+      "baseline_revision": {
+        "type": "string",
+        "enum": [
+          "9dfc18de49083260b1a9524513b415e1551fdabf"
+        ]
+      },
+      "candidate_revision": {
+        "type": "string",
+        "enum": [
+          "561b19d105b3c1c4d19254ee158538095bf5b30f"
+        ]
+      },
+      "producer_workflow_blob": {
+        "type": "string",
+        "enum": [
+          "f9d9dde2bd9e94dfb9f91799a27fc5185cf90a7d"
+        ]
+      },
+      "producer_script_blob": {
+        "type": "string",
+        "enum": [
+          "5b9987ae1e0540543a7b9f96e4b9c45dd9435384"
+        ]
+      },
+      "godot_version": {
+        "type": "string",
+        "enum": [
+          "4.7.2"
+        ]
+      },
+      "scope": {
+        "type": "string",
+        "enum": [
+          "CORE2_GENERATED_FIXTURES_ONLY"
+        ]
+      },
+      "runtime_adoption": {
+        "type": "string",
+        "enum": [
+          "BLOCKED"
+        ]
+      }
+    },
+    "required": [
+      "contract",
+      "repository",
+      "baseline_revision",
+      "candidate_revision",
+      "producer_workflow_blob",
+      "producer_script_blob",
+      "godot_version",
+      "scope",
+      "runtime_adoption"
+    ],
+    "additionalProperties": false
   }
 }

@@ -1,4 +1,4 @@
-# APEX Foundation v0.7.1 (candidate)
+# APEX Foundation v0.8.0 (candidate)
 
 Ecosystem Integration + Modding Infrastructure + Artifact & Evidence Center + Persistence & Migration + Configuration Management + Content Registry + Unified Data Center + Architecture Intelligence + Knowledge Center + Shared Contracts & Capability Registry — infraestrutura compartilhada do ecossistema APEX, independente do motor esportivo.
 
@@ -66,3 +66,7 @@ See [Hyper metadata adapter](docs/integration/HYPER_ADAPTER.md). Candidate only.
 ## Historical Data Pilot
 
 [Research-only historical calendar comparison](docs/data/HISTORICAL_PILOT.md). No runtime adoption.
+
+## Native configuration inspection
+
+[Read-only native configuration pilot](docs/config/NATIVE_ADOPTION.md).

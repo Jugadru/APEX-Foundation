@@ -834,6 +834,31 @@
       "scope": "metadata",
       "state": "PROPOSED_BINDING",
       "note": "Reference lineage and negative rights gate; never grants permission or authorizes distribution"
+    },
+    {
+      "id": "native-config-reference.v1",
+      "steward": "configuration-management",
+      "consumers": [
+        "foundation",
+        "core2",
+        "hyper",
+        "persistence-management"
+      ],
+      "scope": "metadata",
+      "state": "PROPOSED_BINDING",
+      "note": "Exact static project settings inspection only, no authority transfer"
+    },
+    {
+      "id": "saveguard-native-pair.v1",
+      "steward": "persistence-management",
+      "consumers": [
+        "foundation",
+        "core2",
+        "saveguard"
+      ],
+      "scope": "metadata",
+      "state": "PROPOSED_BINDING",
+      "note": "Pinned native SaveGuard evidence only; no migration or recovery authority"
     }
   ]
 }
