@@ -17,7 +17,7 @@ MAX_MEMBERS = 200
 PREFIX = "ci-results/"
 SHA = re.compile(r"[0-9a-f]{40}\Z")
 ROW = re.compile(r"[A-Za-z0-9_-]+\.gd\|[A-Za-z0-9_ .:-]{3,120}\Z")
-SAFE = re.compile(r"ci-results/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\Z")
+SAFE = re.compile(r"(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\Z")
 BAD = re.compile(r"(^ERROR:|SCRIPT ERROR:|Parse Error:)", re.I | re.M)
 ALWAYS = {
     "apex_lab_track_smoke.gd": "APEX_LAB_TRACK_PASS",
@@ -34,26 +34,49 @@ def require(ok, message):
 
 
 def read_archive(raw):
+    """Support either archive root layout, never extract or accept mixed roots."""
     result = {}
+    directories = set()
+    seen = set()
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
         entries = archive.infolist()
         require(1 <= len(entries) <= MAX_MEMBERS, "archive member count")
         require(sum(x.file_size for x in entries) <= MAX_TOTAL, "archive total size")
+        wrapped = any(x.filename.startswith(PREFIX) for x in entries)
         for info in entries:
             name = info.filename
-            require(info.orig_filename == name and SAFE.fullmatch(name)
-                    and all(p not in (".", "..") for p in name.split("/"))
-                    and name not in result and not info.is_dir(), "unsafe or duplicate archive member")
-            require(stat.S_IFMT(info.external_attr >> 16) in (0, stat.S_IFREG)
-                    and not info.flag_bits & 1
+            directory = info.is_dir()
+            path = name[:-1] if directory else name
+            require(info.orig_filename == name and SAFE.fullmatch(path)
+                    and all(p not in (".", "..") for p in path.split("/"))
+                    and name not in seen, "unsafe or duplicate archive member: " + repr(name)[:160])
+            seen.add(name)
+            require(not wrapped or name.startswith(PREFIX), "mixed archive roots: " + repr(name)[:160])
+            relative = name[len(PREFIX):] if wrapped else name
+            mode = stat.S_IFMT(info.external_attr >> 16)
+            require(not info.flag_bits & 1
                     and info.compress_type in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED)
                     and 0 <= info.file_size <= MAX_MEMBER
-                    and 0 <= info.compress_size <= MAX_ARCHIVE, "unsupported archive member")
+                    and 0 <= info.compress_size <= MAX_ARCHIVE, "unsupported archive member: " + repr(name)[:160])
+            if directory:
+                require(mode in (0, stat.S_IFDIR) and info.file_size == 0 and info.CRC == 0,
+                        "invalid directory record: " + repr(name)[:160])
+            else:
+                require(mode in (0, stat.S_IFREG), "non-regular archive member: " + repr(name)[:160])
             with archive.open(info) as member:
                 data = member.read(MAX_MEMBER + 1)
             require(len(data) == info.file_size and len(data) <= MAX_MEMBER
                     and (zlib.crc32(data) & 0xffffffff) == info.CRC, "member integrity")
-            result[name] = data
+            if directory:
+                directories.add(relative.rstrip("/"))
+            else:
+                require(relative and relative not in result, "duplicate normalized member")
+                result[relative] = data
+        require(not (set(result) & directories), "file/directory collision")
+        for name in set(result) | directories:
+            parts = name.split("/")
+            require(not any("/".join(parts[:i]) in result for i in range(1, len(parts))),
+                    "file used as parent directory")
     return result
 
 
@@ -79,9 +102,8 @@ def verify(receipt, archive_path, revision, schemas):
             and hashlib.sha256(raw).hexdigest() == receipt["sha256"], "archive size or SHA-256 mismatch")
     files = read_archive(raw)
     def get(name):
-        key = PREFIX + name
-        require(key in files, "missing evidence: " + name)
-        return files[key]
+        require(name in files, "missing evidence: " + name)
+        return files[name]
     identity = parse(get("premerge-identity.json"))
     expected = {"schema": 1, "repo": receipt["repository"], "pr": receipt["pr"],
                 "base": receipt["base"], "head": revision, "head_repo": receipt["repository"],

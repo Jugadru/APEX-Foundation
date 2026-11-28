@@ -39,12 +39,14 @@ class Core2ArchiveTests(unittest.TestCase):
                         {"status":"PASS","cases":4,"total_ticks":2000})})
         self.write()
 
-    def write(self, extra=()):
+    def write(self, extra=(), prefix=m.PREFIX, directories=()):
         with zipfile.ZipFile(self.path, "w", compression=zipfile.ZIP_DEFLATED) as z:
             with warnings.catch_warnings():
                 warnings.simplefilter("ignore", UserWarning)
+                for name in directories:
+                    z.writestr(name, b"")
                 for name,data in list(self.files.items())+list(extra):
-                    z.writestr(m.PREFIX+name,data)
+                    z.writestr(prefix+name,data)
         raw=self.path.read_bytes()
         self.receipt.update(size_bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())
 
@@ -58,6 +60,28 @@ class Core2ArchiveTests(unittest.TestCase):
         for k in ("live_attestation","receipt_authenticity_verified","merge_authorized",
                   "release_authorized","source_checkout_verified","native_runtime_executed"):
             self.assertFalse(x[k])
+
+    def test_root_relative_archive(self):
+        self.write(prefix="")
+        self.assertEqual(self.check()["verified_test_logs"], 5)
+
+    def test_directory_records_in_both_layouts(self):
+        for prefix in ("", m.PREFIX):
+            dirs = (prefix, prefix+"lab-perf/") if prefix else ("lab-perf/",)
+            self.write(prefix=prefix, directories=dirs)
+            self.assertEqual(self.check()["status"], "PASS")
+
+    def test_mixed_roots_rejected(self):
+        self.write(prefix="", extra=[("ci-results/fast-plan.tsv", b"duplicate")])
+        with self.assertRaises(ValueError):
+            self.check()
+
+    def test_root_traversal_and_file_parent_rejected(self):
+        for name in ("../secret", "/absolute", "lab-perf/../secret",
+                     "lab-perf", "lab-perf/report.json/extra", "back\\slash"):
+            self.write(prefix="", extra=[(name, b"x")])
+            with self.assertRaises(ValueError):
+                self.check()
 
     def test_external_identity(self):
         for change in ({"base":"e"*40},{"run_id":4},{"sha256":"f"*64},{"test_count":6},
