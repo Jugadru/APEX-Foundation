@@ -21,7 +21,7 @@ import apex_reconcile as reconcile
 
 ROOT=Path(__file__).resolve().parents[1]
 DOCS=ROOT/"docs"/"integration"
-VERSION="0.8.0"
+VERSION="0.8.1"
 STATES={"PASS","FAIL","NOT_RUN","INCONCLUSIVE","BLOCKED"}
 # Static code routes. Neither manifests nor request data select Python attributes.
 # Tuple: service, method, min/max positional arguments, profile, structured field.

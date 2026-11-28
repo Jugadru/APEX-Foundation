@@ -1,10 +1,10 @@
 {
-  "foundation_version": "0.8.0",
+  "foundation_version": "0.8.1",
   "modules": [
     {
       "id": "foundation",
       "name": "APEX Foundation",
-      "version": "0.8.0",
+      "version": "0.8.1",
       "maturity": "experimental",
       "state_owner": "Shared metadata only",
       "dependencies": [],
@@ -69,14 +69,15 @@
     {
       "id": "asset-factory",
       "name": "Asset Factory",
-      "version": null,
+      "version": "0.8.1",
       "maturity": "experimental",
       "state_owner": "Staging artifacts only",
       "dependencies": [
         "foundation"
       ],
       "entrypoints": [
-        "tools/apex_asset_build.py"
+        "tools/apex_asset_build.py",
+        "tools/apex_asset_producer.py"
       ]
     },
     {
@@ -288,7 +289,7 @@
     {
       "id": "integration-gateway",
       "name": "Foundation Ecosystem Integration",
-      "version": "0.8.0",
+      "version": "0.8.1",
       "maturity": "experimental",
       "state_owner": "Offline SDK, gateway and adoption planning; no native runtime authority",
       "dependencies": [
@@ -2028,6 +2029,10 @@
     },
     {
       "id": "saveguard-native-pair.v1",
+      "status": "active"
+    },
+    {
+      "id": "asset-producer-reference.v1",
       "status": "active"
     }
   ]

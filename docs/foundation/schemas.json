@@ -3560,5 +3560,133 @@
       "runtime_adoption"
     ],
     "additionalProperties": false
+  },
+  "asset-producer-reference.v1": {
+    "type": "object",
+    "properties": {
+      "contract": {
+        "type": "string",
+        "enum": [
+          "asset-producer-reference.v1"
+        ]
+      },
+      "repository": {
+        "type": "string",
+        "enum": [
+          "Jugadru/apex-asset-factory"
+        ]
+      },
+      "entries": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "version": {
+              "type": "string",
+              "enum": [
+                "0.1.5",
+                "0.3.0.2"
+              ]
+            },
+            "revision": {
+              "type": "string",
+              "enum": [
+                "bfcbe2f6231007ec29a4ace89dd0d98fffb43b9a",
+                "79a44ec7f99d4a453a1936f89ec3825bbc4720d9"
+              ]
+            },
+            "run_id": {
+              "type": "integer",
+              "enum": [
+                46061181641,
+                46085964299
+              ]
+            },
+            "classification": {
+              "type": "string",
+              "enum": [
+                "MAIN_REFERENCE",
+                "UNMERGED_CANDIDATE"
+              ]
+            },
+            "files": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "enum": [
+                      "VERSION",
+                      ".github/workflows/contracts.yml",
+                      "tools/asset_factory/build.py",
+                      "tools/asset_factory/validate_glb.py",
+                      "tools/asset_factory/bridge.py",
+                      "tools/asset_factory/registry.py",
+                      "tools/asset_factory/staging.gd",
+                      "tools/asset_factory/stage_pbr.py",
+                      "tools/asset_factory/pbr_blender.py",
+                      "tools/asset_factory/pbr_godot.gd",
+                      "tools/asset_factory/lod.py",
+                      "tools/asset_factory/uv_repair.py",
+                      "tools/asset_factory/normal_detail.py",
+                      "tools/asset_factory/material_factory.py",
+                      "tools/asset_factory/request_v7.schema.json",
+                      "tools/asset_factory/request_v8.schema.json"
+                    ]
+                  },
+                  "git_blob": {
+                    "type": "string",
+                    "pattern": "[0-9a-f]{40}"
+                  }
+                },
+                "required": [
+                  "path",
+                  "git_blob"
+                ],
+                "additionalProperties": false
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "version",
+            "revision",
+            "run_id",
+            "classification",
+            "files"
+          ],
+          "additionalProperties": false
+        },
+        "uniqueItems": true
+      },
+      "excluded_revision": {
+        "type": "string",
+        "enum": [
+          "e99d92c9f561fb85a4a1cfbd17fcb31deb50521b"
+        ]
+      },
+      "excluded_reason": {
+        "type": "string",
+        "enum": [
+          "UV2_CANDIDATE_NOT_HOMOLOGATED"
+        ]
+      },
+      "adoption": {
+        "type": "string",
+        "enum": [
+          "BLOCKED"
+        ]
+      }
+    },
+    "required": [
+      "contract",
+      "repository",
+      "entries",
+      "excluded_revision",
+      "excluded_reason",
+      "adoption"
+    ],
+    "additionalProperties": false
   }
 }

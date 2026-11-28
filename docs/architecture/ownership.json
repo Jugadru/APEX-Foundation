@@ -859,6 +859,17 @@
       "scope": "metadata",
       "state": "PROPOSED_BINDING",
       "note": "Pinned native SaveGuard evidence only; no migration or recovery authority"
+    },
+    {
+      "id": "asset-producer-reference.v1",
+      "steward": "asset-factory",
+      "consumers": [
+        "foundation",
+        "graphics-lab"
+      ],
+      "scope": "metadata",
+      "state": "PROPOSED_BINDING",
+      "note": "External producer source inventory only; no geometry generation, build dispatch or promotion authority"
     }
   ]
 }
