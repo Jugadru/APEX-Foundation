@@ -249,7 +249,8 @@
       ],
       "entrypoints": [
         "tools/apex_config.py",
-        "tools/apex_native_config.py"
+        "tools/apex_native_config.py",
+        "tools/apex_native_isolation.py"
       ]
     },
     {

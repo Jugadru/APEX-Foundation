@@ -411,3 +411,75 @@ jobs:
             ci_artifacts/saveguard/foundation-verification.json
           retention-days: 14
           if-no-files-found: warn
+
+  native-config-isolation:
+    name: Native Godot configuration and user isolation
+    if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'integration/native-config-persistence-v0.8.0' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: chickensoft-games/setup-godot@ac93246ea68518a384c1c280a496e5989341f2f6
+        with:
+          version: '4.7.2'
+          use-dotnet: false
+      - name: Verify exact source project files
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ci-isolation
+          checkout_project() {
+            local consumer="$1" repo="$2" sha="$3" project="$4" icon="$5"
+            local dest="$RUNNER_TEMP/isolation-source-$consumer"
+            git init -q "$dest"
+            git -C "$dest" remote add origin "https://github.com/$repo.git"
+            git -C "$dest" config remote.origin.promisor true
+            git -C "$dest" config remote.origin.partialclonefilter blob:none
+            git -C "$dest" config core.sparseCheckout true
+            git -C "$dest" config core.sparseCheckoutCone false
+            printf '%s\n' "$project" "$icon" > "$dest/.git/info/sparse-checkout"
+            git -C "$dest" fetch --no-tags --depth=1 --filter=blob:none origin "$sha"
+            git -C "$dest" checkout --detach FETCH_HEAD
+            test "$(git -C "$dest" rev-parse HEAD)" = "$sha"
+            python3 tools/apex_native_config.py "$consumer" --source-root "$dest" > "ci-isolation/$consumer-static.json"
+          }
+          checkout_project core2 Jugadru/APEX-Simulation 561b19d105b3c1c4d19254ee158538095bf5b30f /project.godot /assets/apex-icon.svg
+          checkout_project hyper Jugadru/APEX-Hyper-Engine 67c0f449e31e181a8bcbc8d47040d799463b3cd5 /game/project.godot /game/assets/apex-icon.svg
+      - name: Probe separate temporary Godot profiles
+        shell: bash
+        run: |
+          set -euo pipefail
+          sandbox="$RUNNER_TEMP/foundation-isolation-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          test ! -e "$sandbox"
+          mkdir "$sandbox"
+          run_probe() {
+            local consumer="$1" phase="$2" project="$3"
+            (
+              export HOME="$sandbox/$consumer"
+              export XDG_DATA_HOME="$HOME/data" XDG_CONFIG_HOME="$HOME/config" XDG_CACHE_HOME="$HOME/cache"
+              export APEX_PROBE_CONSUMER="$consumer" APEX_PROBE_PHASE="$phase"
+              mkdir -p "$XDG_DATA_HOME" "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME"
+              timeout 60s godot --headless --path "$project" --script res://foundation_isolation_probe.gd > "ci-isolation/$consumer-$phase.log" 2>&1
+            )
+          }
+          core="$RUNNER_TEMP/isolation-source-core2"
+          hyper="$RUNNER_TEMP/isolation-source-hyper/game"
+          for project in "$core" "$hyper"; do
+            test ! -e "$project/foundation_isolation_probe.gd"
+            cp tools/foundation_isolation_probe.gd "$project/foundation_isolation_probe.gd"
+          done
+          run_probe core2 write "$core"
+          run_probe hyper write "$hyper"
+          run_probe core2 read "$core"
+          run_probe hyper read "$hyper"
+          python3 tools/apex_native_isolation.py --logs ci-isolation --sandbox "$sandbox" | tee ci-isolation/verification.json
+      - name: Retain only probe logs and reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: foundation-native-isolation
+          path: ci-isolation/
+          retention-days: 14

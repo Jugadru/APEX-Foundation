@@ -8,3 +8,7 @@ First increment only: verify the exact already pinned Core 2 and Hyper game `pro
 Next: reviewed binding semantics and existing native SaveGuard cross-revision evidence (career, garage, replay), using isolated HOME/XDG and no player files. Do not replace SaveGuard or claim automatic recovery. No consumer writes, no new external source pin, no release authority. Native profile adoption remains BLOCKED. Rollback independently revert PR.
 
 See [native SaveGuard pilot](../persistence/README.md#exact-native-saveguard-pilot-v080).
+
+## Native isolation follow-up
+
+The exact project blobs are checked before a disposable Foundation GDScript is copied into sparse CI-only checkouts. Godot 4.7.2 headless reads six explicit project settings and the Hyper controller setting, then creates and rereads a unique non-save marker in each isolated HOME/XDG profile (four native probes, interleaved writes then reads). Separate directory paths and marker values must match. The verifier checks logs, version, typed settings and paths. This does not prove game startup, active rendering backend, shared-environment safety, profile adoption or cross-engine save compatibility. No consumer changes; only logs and reports uploaded. Five synthetic verifier tests; native execution pending CI.
