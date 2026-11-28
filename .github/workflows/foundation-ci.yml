@@ -290,3 +290,124 @@ jobs:
           name: native-bridge-historical-audit
           path: ci-results-native-audit/
           retention-days: 14
+
+  native-saveguard:
+    name: Native SaveGuard exact Core 2 pair
+    if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'integration/native-config-persistence-v0.8.0' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Exact producer checkouts
+        shell: bash
+        run: |
+          set -euo pipefail
+          for pair in baseline:9dfc18de49083260b1a9524513b415e1551fdabf candidate:561b19d105b3c1c4d19254ee158538095bf5b30f; do
+            dir="${pair%%:*}"
+            sha="${pair#*:}"
+            git init -q "$dir"
+            git -C "$dir" remote add origin https://github.com/Jugadru/APEX-Simulation.git
+            git -C "$dir" fetch --no-tags --depth=1 origin "$sha"
+            git -C "$dir" checkout --detach FETCH_HEAD
+            test "$(git -C "$dir" rev-parse HEAD)" = "$sha"
+          done
+          test "$(git -C candidate rev-parse HEAD:.github/workflows/apex-saveguard-ci.yml)" = "f9d9dde2bd9e94dfb9f91799a27fc5185cf90a7d"
+          test "$(git -C candidate rev-parse HEAD:tools/apex_saveguard_ci.py)" = "5b9987ae1e0540543a7b9f96e4b9c45dd9435384"
+      - uses: chickensoft-games/setup-godot@ac93246ea68518a384c1c280a496e5989341f2f6
+        with:
+          version: '4.7.2'
+          use-dotnet: false
+      - name: Test existing producer contracts
+        run: python3 -m unittest discover -s candidate/tools/tests -p 'test_apex_saveguard_ci.py' -v
+      - name: Import in separate temporary user environments
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot --version
+          for dir in baseline candidate; do
+            (
+              export HOME="$RUNNER_TEMP/saveguard-import-$dir"
+              export XDG_DATA_HOME="$HOME/data" XDG_CONFIG_HOME="$HOME/config" XDG_CACHE_HOME="$HOME/cache"
+              mkdir -p "$XDG_DATA_HOME" "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME"
+              godot --headless --single-threaded-scene --path "$dir" --import
+            )
+          done
+      - name: Existing SaveGuard native generation and verification
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ci_artifacts/saveguard
+          test "$(git -C baseline rev-parse HEAD)" = "9dfc18de49083260b1a9524513b415e1551fdabf"
+          test "$(git -C candidate rev-parse HEAD)" = "561b19d105b3c1c4d19254ee158538095bf5b30f"
+          base_home="$RUNNER_TEMP/apex-saveguard-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-base"
+          candidate_home="$RUNNER_TEMP/apex-saveguard-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-candidate"
+          replay_path="$RUNNER_TEMP/apex-saveguard-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}/baseline_replay.apexreplay"
+          mkdir -p "$(dirname "$replay_path")"
+
+          run_scene() {
+            local project="$1"
+            local profile="$2"
+            local scene="$3"
+            local label="$4"
+            (
+              export HOME="$profile"
+              export XDG_DATA_HOME="$HOME/data"
+              export XDG_CONFIG_HOME="$HOME/config"
+              export XDG_CACHE_HOME="$HOME/cache"
+              mkdir -p "$XDG_DATA_HOME" "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME"
+              timeout 150s godot --headless --path "$project" \
+                --script "res://${scene}" > "ci_artifacts/saveguard/${label}.log" 2>&1
+            )
+          }
+
+          run_scene baseline "$base_home" tests/career_0667_20_season_data_stress.gd baseline_career
+          run_scene baseline "$base_home" tests/core_0642_save_migration_test.gd baseline_garage
+
+          export APEX_LEGACY_PATH="$replay_path"
+          export APEX_LEGACY_TICKS=350
+          export APEX_LEGACY_MODE=record
+          run_scene baseline "$base_home" tests/replay_0663_legacy_fixture.gd baseline_replay
+
+          mapfile -t careers < <(find "$base_home/data" -type f -name 'apex_0667_20_season_stress.json' -print)
+          mapfile -t garages < <(find "$base_home/data" -type f -name 'apex_garage_050.json' -print)
+          test "${#careers[@]}" -eq 1
+          test "${#garages[@]}" -eq 1
+          test -s "$replay_path"
+          career="${careers[0]}"
+          garage="${garages[0]}"
+          sha256sum "$career" | cut -d' ' -f1 > ci_artifacts/saveguard/career.sha
+          sha256sum "$garage" | cut -d' ' -f1 > ci_artifacts/saveguard/garage.sha
+          sha256sum "$replay_path" | cut -d' ' -f1 > ci_artifacts/saveguard/replay.sha
+
+          export APEX_LEGACY_MODE=replay
+          run_scene candidate "$candidate_home" tests/replay_0663_legacy_fixture.gd candidate_replay
+          unset APEX_LEGACY_PATH APEX_LEGACY_TICKS APEX_LEGACY_MODE
+
+          export APEX_SAVEGUARD_CAREER="$career"
+          export APEX_SAVEGUARD_GARAGE="$garage"
+          export APEX_SAVEGUARD_REPLAY="$replay_path"
+          export APEX_SAVEGUARD_TICKS=350
+          run_scene candidate "$candidate_home" tests/ci/apex_saveguard_cross_revision.gd candidate_saveguard
+
+          python3 candidate/tools/apex_saveguard_ci.py \
+            --baseline baseline --candidate candidate \
+            --baseline-home "$base_home" \
+            --replay-path "$replay_path" \
+            --output ci_artifacts/saveguard
+          python3 tools/apex_saveguard_evidence.py --baseline baseline --candidate candidate --output ci_artifacts/saveguard | tee ci_artifacts/saveguard/foundation-verification.json
+      - name: Upload only reports and logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: foundation-native-saveguard
+          path: |
+            ci_artifacts/saveguard/*.log
+            ci_artifacts/saveguard/report.json
+            ci_artifacts/saveguard/report.md
+            ci_artifacts/saveguard/error.txt
+            ci_artifacts/saveguard/foundation-verification.json
+          retention-days: 14
+          if-no-files-found: warn

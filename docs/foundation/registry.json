@@ -255,7 +255,7 @@
     {
       "id": "persistence-management",
       "name": "Persistence & Migration",
-      "version": "0.3.0",
+      "version": "0.8.0",
       "maturity": "experimental",
       "state_owner": "Fixture manifests, migration and recovery plans; no live save authority",
       "dependencies": [
@@ -263,7 +263,8 @@
         "configuration-management"
       ],
       "entrypoints": [
-        "tools/apex_persistence.py"
+        "tools/apex_persistence.py",
+        "tools/apex_saveguard_evidence.py"
       ]
     },
     {
@@ -2022,6 +2023,10 @@
     },
     {
       "id": "native-config-reference.v1",
+      "status": "active"
+    },
+    {
+      "id": "saveguard-native-pair.v1",
       "status": "active"
     }
   ]

@@ -6,3 +6,5 @@ First increment only: verify the exact already pinned Core 2 and Hyper game `pro
     python3 tools/apex_native_config.py hyper --source-root CHECKOUT
 
 Next: reviewed binding semantics and existing native SaveGuard cross-revision evidence (career, garage, replay), using isolated HOME/XDG and no player files. Do not replace SaveGuard or claim automatic recovery. No consumer writes, no new external source pin, no release authority. Native profile adoption remains BLOCKED. Rollback independently revert PR.
+
+See [native SaveGuard pilot](../persistence/README.md#exact-native-saveguard-pilot-v080).
