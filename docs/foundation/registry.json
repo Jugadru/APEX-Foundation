@@ -1,10 +1,10 @@
 {
-  "foundation_version": "0.7.0",
+  "foundation_version": "0.7.1",
   "modules": [
     {
       "id": "foundation",
       "name": "APEX Foundation",
-      "version": "0.7.0",
+      "version": "0.7.1",
       "maturity": "experimental",
       "state_owner": "Shared metadata only",
       "dependencies": [],
@@ -128,14 +128,15 @@
     {
       "id": "data-center",
       "name": "Data Center",
-      "version": "0.2.0",
+      "version": "0.7.1",
       "maturity": "experimental",
       "state_owner": "Dataset provenance and offline validation; no runtime data authority",
       "dependencies": [
         "foundation"
       ],
       "entrypoints": [
-        "tools/apex_data_center.py"
+        "tools/apex_data_center.py",
+        "tools/apex_historical_pilot.py"
       ]
     },
     {
@@ -282,7 +283,7 @@
     {
       "id": "integration-gateway",
       "name": "Foundation Ecosystem Integration",
-      "version": "0.7.0",
+      "version": "0.7.1",
       "maturity": "experimental",
       "state_owner": "Offline SDK, gateway and adoption planning; no native runtime authority",
       "dependencies": [
@@ -1600,6 +1601,24 @@
       "restrictions": [
         "No extraction, network, producer execution, runtime authority, authentication or release authorization"
       ]
+    },
+    {
+      "id": "data.historical-pilot",
+      "module": "data-center",
+      "version": "1.0.0",
+      "inputs": [
+        "Explicit verified Core 2 report and local exact checkout"
+      ],
+      "outputs": [
+        "Research-only calendar consistency and rights report"
+      ],
+      "method": "python3 tools/apex_historical_pilot.py REPORT --revision SHA --source-root CHECKOUT",
+      "permissions": [
+        "read.local"
+      ],
+      "restrictions": [
+        "No native execution, rights grant, import, identity migration or runtime adoption"
+      ]
     }
   ],
   "compatibility": [
@@ -1966,6 +1985,10 @@
     },
     {
       "id": "foundation-ci-artifact-receipt.v1",
+      "status": "active"
+    },
+    {
+      "id": "historical-calendar-reference.v1",
       "status": "active"
     }
   ]

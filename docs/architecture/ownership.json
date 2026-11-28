@@ -799,6 +799,18 @@
       "scope": "metadata",
       "state": "PROPOSED_BINDING",
       "note": "Legacy Foundation archive byte and test-log consistency; revision is externally supplied, not embedded or authenticated"
+    },
+    {
+      "id": "historical-calendar-reference.v1",
+      "steward": "data-center",
+      "consumers": [
+        "foundation",
+        "content-registry",
+        "core2"
+      ],
+      "scope": "metadata",
+      "state": "PROPOSED_BINDING",
+      "note": "Research-only manually checked factual calendar reference; no redistribution or native adoption approval"
     }
   ]
 }

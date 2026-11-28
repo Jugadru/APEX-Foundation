@@ -2990,5 +2990,100 @@
       "python"
     ],
     "additionalProperties": false
+  },
+  "historical-calendar-reference.v1": {
+    "type": "object",
+    "properties": {
+      "contract": {
+        "type": "string",
+        "enum": [
+          "historical-calendar-reference.v1"
+        ]
+      },
+      "season": {
+        "type": "integer"
+      },
+      "source_url": {
+        "type": "string",
+        "enum": [
+          "https://www.formula1.com/en/results/2012/races"
+        ]
+      },
+      "reviewed_on": {
+        "type": "string",
+        "pattern": "[0-9]{4}-[0-9]{2}-[0-9]{2}"
+      },
+      "source_kind": {
+        "type": "string",
+        "enum": [
+          "MANUAL_FACT_CHECK"
+        ]
+      },
+      "rights_state": {
+        "type": "string",
+        "enum": [
+          "UNVERIFIED"
+        ]
+      },
+      "usage": {
+        "type": "string",
+        "enum": [
+          "RESEARCH_ONLY"
+        ]
+      },
+      "lap_semantics": {
+        "type": "string",
+        "enum": [
+          "WINNER_COMPLETED_LAPS"
+        ]
+      },
+      "source_revision": {
+        "type": "string",
+        "pattern": "[0-9a-f]{40}"
+      },
+      "rounds": {
+        "type": "array",
+        "uniqueItems": true,
+        "items": {
+          "type": "object",
+          "properties": {
+            "round": {
+              "type": "integer"
+            },
+            "code": {
+              "type": "string",
+              "pattern": "[A-Z]{3}"
+            },
+            "date": {
+              "type": "string",
+              "pattern": "2012-[0-9]{2}-[0-9]{2}"
+            },
+            "winner_laps": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "round",
+            "code",
+            "date",
+            "winner_laps"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "contract",
+      "season",
+      "source_url",
+      "reviewed_on",
+      "source_kind",
+      "rights_state",
+      "usage",
+      "lap_semantics",
+      "source_revision",
+      "rounds"
+    ],
+    "additionalProperties": false
   }
 }
