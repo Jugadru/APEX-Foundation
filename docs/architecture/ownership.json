@@ -870,6 +870,17 @@
       "scope": "metadata",
       "state": "PROPOSED_BINDING",
       "note": "External producer source inventory only; no geometry generation, build dispatch or promotion authority"
+    },
+    {
+      "id": "asset-native-summary-reference.v1",
+      "steward": "asset-factory",
+      "consumers": [
+        "foundation",
+        "graphics-lab"
+      ],
+      "scope": "metadata",
+      "state": "PROPOSED_BINDING",
+      "note": "Historical native summary and exact source lineage only; raw artifact evidence unavailable"
     }
   ]
 }

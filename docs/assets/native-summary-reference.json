@@ -1,0 +1,10 @@
+{
+  "contract": "asset-native-summary-reference.v1",
+  "repository": "Jugadru/apex-asset-factory",
+  "candidate_revision": "79a44ec7f99d4a453a1936f89ec3825bbc4720d9",
+  "tested_revision": "09202c7ef11c87c164932bda1d1c7c67841a8fb0",
+  "summary_path": "evidence/v0.3.0.2-native/summary.json",
+  "summary_git_blob": "cbab37e3077e62b697700eb037dc07311f9ecd2e",
+  "scope": "HISTORICAL_SUMMARY_ONLY",
+  "promotion": "BLOCKED"
+}

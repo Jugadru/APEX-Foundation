@@ -77,7 +77,8 @@
       ],
       "entrypoints": [
         "tools/apex_asset_build.py",
-        "tools/apex_asset_producer.py"
+        "tools/apex_asset_producer.py",
+        "tools/apex_asset_native_summary.py"
       ]
     },
     {
@@ -2033,6 +2034,10 @@
     },
     {
       "id": "asset-producer-reference.v1",
+      "status": "active"
+    },
+    {
+      "id": "asset-native-summary-reference.v1",
       "status": "active"
     }
   ]
