@@ -1,0 +1,232 @@
+{
+  "contract": "historical-roster-reference.v1",
+  "season": 2012,
+  "source_revision": "561b19d105b3c1c4d19254ee158538095bf5b30f",
+  "reviewed_on": "2026-11-28",
+  "source_urls": [
+    "https://www.formula1.com/en/results/2012/races/10/australia/qualifying",
+    "https://www.formula1.com/en/results/2012/drivers",
+    "https://www.formula1.com/en/results/2012/team",
+    "https://www.formula1.com/en/results/2012/races/20/italy/race-result"
+  ],
+  "rights_state": "UNVERIFIED",
+  "usage": "RESEARCH_ONLY",
+  "opening_scope": "AUSTRALIA_QUALIFYING_PARTICIPANTS",
+  "teams": [
+    {
+      "id": "historical.2012.team.red-bull",
+      "native_name": "Red Bull Racing Renault",
+      "reference_name": "Red Bull Racing Renault",
+      "drivers": [
+        {
+          "id": "historical.2012.driver.sebastian-vettel",
+          "native_name": "Sebastian Vettel",
+          "reference_code": "VET"
+        },
+        {
+          "id": "historical.2012.driver.mark-webber",
+          "native_name": "Mark Webber",
+          "reference_code": "WEB"
+        }
+      ]
+    },
+    {
+      "id": "historical.2012.team.mclaren",
+      "native_name": "McLaren Mercedes",
+      "reference_name": "McLaren Mercedes",
+      "drivers": [
+        {
+          "id": "historical.2012.driver.lewis-hamilton",
+          "native_name": "Lewis Hamilton",
+          "reference_code": "HAM"
+        },
+        {
+          "id": "historical.2012.driver.jenson-button",
+          "native_name": "Jenson Button",
+          "reference_code": "BUT"
+        }
+      ]
+    },
+    {
+      "id": "historical.2012.team.ferrari",
+      "native_name": "Ferrari",
+      "reference_name": "Ferrari",
+      "drivers": [
+        {
+          "id": "historical.2012.driver.fernando-alonso",
+          "native_name": "Fernando Alonso",
+          "reference_code": "ALO"
+        },
+        {
+          "id": "historical.2012.driver.felipe-massa",
+          "native_name": "Felipe Massa",
+          "reference_code": "MAS"
+        }
+      ]
+    },
+    {
+      "id": "historical.2012.team.lotus",
+      "native_name": "Lotus Renault",
+      "reference_name": "Lotus Renault",
+      "drivers": [
+        {
+          "id": "historical.2012.driver.kimi-raikkonen",
+          "native_name": "Kimi Räikkönen",
+          "reference_code": "RAI"
+        },
+        {
+          "id": "historical.2012.driver.romain-grosjean",
+          "native_name": "Romain Grosjean",
+          "reference_code": "GRO"
+        }
+      ]
+    },
+    {
+      "id": "historical.2012.team.mercedes",
+      "native_name": "Mercedes",
+      "reference_name": "Mercedes",
+      "drivers": [
+        {
+          "id": "historical.2012.driver.nico-rosberg",
+          "native_name": "Nico Rosberg",
+          "reference_code": "ROS"
+        },
+        {
+          "id": "historical.2012.driver.michael-schumacher",
+          "native_name": "Michael Schumacher",
+          "reference_code": "MSC"
+        }
+      ]
+    },
+    {
+      "id": "historical.2012.team.sauber",
+      "native_name": "Sauber Ferrari",
+      "reference_name": "Sauber Ferrari",
+      "drivers": [
+        {
+          "id": "historical.2012.driver.sergio-perez",
+          "native_name": "Sergio Perez",
+          "reference_code": "PER"
+        },
+        {
+          "id": "historical.2012.driver.kamui-kobayashi",
+          "native_name": "Kamui Kobayashi",
+          "reference_code": "KOB"
+        }
+      ]
+    },
+    {
+      "id": "historical.2012.team.force-india",
+      "native_name": "Force India Mercedes",
+      "reference_name": "Force India Mercedes",
+      "drivers": [
+        {
+          "id": "historical.2012.driver.paul-di-resta",
+          "native_name": "Paul di Resta",
+          "reference_code": "DIR"
+        },
+        {
+          "id": "historical.2012.driver.nico-hulkenberg",
+          "native_name": "Nico Hulkenberg",
+          "reference_code": "HUL"
+        }
+      ]
+    },
+    {
+      "id": "historical.2012.team.williams",
+      "native_name": "Williams Renault",
+      "reference_name": "Williams Renault",
+      "drivers": [
+        {
+          "id": "historical.2012.driver.pastor-maldonado",
+          "native_name": "Pastor Maldonado",
+          "reference_code": "MAL"
+        },
+        {
+          "id": "historical.2012.driver.bruno-senna",
+          "native_name": "Bruno Senna",
+          "reference_code": "SEN"
+        }
+      ]
+    },
+    {
+      "id": "historical.2012.team.toro-rosso",
+      "native_name": "Toro Rosso Ferrari",
+      "reference_name": "STR Ferrari",
+      "drivers": [
+        {
+          "id": "historical.2012.driver.daniel-ricciardo",
+          "native_name": "Daniel Ricciardo",
+          "reference_code": "RIC"
+        },
+        {
+          "id": "historical.2012.driver.jean-eric-vergne",
+          "native_name": "Jean-Eric Vergne",
+          "reference_code": "VER"
+        }
+      ]
+    },
+    {
+      "id": "historical.2012.team.caterham",
+      "native_name": "Caterham Renault",
+      "reference_name": "Caterham Renault",
+      "drivers": [
+        {
+          "id": "historical.2012.driver.heikki-kovalainen",
+          "native_name": "Heikki Kovalainen",
+          "reference_code": "KOV"
+        },
+        {
+          "id": "historical.2012.driver.vitaly-petrov",
+          "native_name": "Vitaly Petrov",
+          "reference_code": "PET"
+        }
+      ]
+    },
+    {
+      "id": "historical.2012.team.marussia",
+      "native_name": "Marussia Cosworth",
+      "reference_name": "Marussia Cosworth",
+      "drivers": [
+        {
+          "id": "historical.2012.driver.timo-glock",
+          "native_name": "Timo Glock",
+          "reference_code": "GLO"
+        },
+        {
+          "id": "historical.2012.driver.charles-pic",
+          "native_name": "Charles Pic",
+          "reference_code": "PIC"
+        }
+      ]
+    },
+    {
+      "id": "historical.2012.team.hrt",
+      "native_name": "HRT Cosworth",
+      "reference_name": "HRT Cosworth",
+      "drivers": [
+        {
+          "id": "historical.2012.driver.pedro-de-la-rosa",
+          "native_name": "Pedro de la Rosa",
+          "reference_code": "DLR"
+        },
+        {
+          "id": "historical.2012.driver.narain-karthikeyan",
+          "native_name": "Narain Karthikeyan",
+          "reference_code": "KAR"
+        }
+      ]
+    }
+  ],
+  "additional_participants": [
+    {
+      "id": "historical.2012.driver.jerome-d-ambrosio",
+      "name": "Jérôme d'Ambrosio",
+      "reference_code": "DAM",
+      "team_id": "historical.2012.team.lotus",
+      "observed_round": 13,
+      "replaces_driver_id": "historical.2012.driver.romain-grosjean",
+      "source_url": "https://www.formula1.com/en/results/2012/races/20/italy/race-result"
+    }
+  ]
+}

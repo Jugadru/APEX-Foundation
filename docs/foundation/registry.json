@@ -223,7 +223,7 @@
     {
       "id": "content-registry",
       "name": "Content Registry",
-      "version": "0.2.1",
+      "version": "0.7.1",
       "maturity": "experimental",
       "state_owner": "Versioned content identities and links; no runtime state",
       "dependencies": [
@@ -231,7 +231,8 @@
         "data-center"
       ],
       "entrypoints": [
-        "tools/apex_content_registry.py"
+        "tools/apex_content_registry.py",
+        "tools/apex_historical_roster.py"
       ]
     },
     {
@@ -1989,6 +1990,10 @@
     },
     {
       "id": "historical-calendar-reference.v1",
+      "status": "active"
+    },
+    {
+      "id": "historical-roster-reference.v1",
       "status": "active"
     }
   ]

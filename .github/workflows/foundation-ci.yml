@@ -130,6 +130,7 @@ jobs:
           python3 "$source_dir/tools/apex_foundation_metadata.py" > "$RUNNER_TEMP/core2-metadata.json"
           python3 tools/apex_core2_metadata.py "$RUNNER_TEMP/core2-metadata.json" --revision "$consumer_sha" --source-root "$source_dir" | tee ci-results/core2-adapter-verification.json
           python3 tools/apex_historical_pilot.py "$RUNNER_TEMP/core2-metadata.json" --revision "$consumer_sha" --source-root "$source_dir" | tee ci-results/historical-pilot.json
+          python3 tools/apex_historical_roster.py "$RUNNER_TEMP/core2-metadata.json" --revision "$consumer_sha" --source-root "$source_dir" | tee ci-results/historical-roster.json
       - name: Verify Hyper integrated metadata from exact public revision
         shell: bash
         run: |

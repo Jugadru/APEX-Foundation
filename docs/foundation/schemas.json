@@ -3085,5 +3085,174 @@
       "rounds"
     ],
     "additionalProperties": false
+  },
+  "historical-roster-reference.v1": {
+    "type": "object",
+    "properties": {
+      "contract": {
+        "type": "string",
+        "enum": [
+          "historical-roster-reference.v1"
+        ]
+      },
+      "season": {
+        "type": "integer"
+      },
+      "source_revision": {
+        "type": "string",
+        "pattern": "[0-9a-f]{40}"
+      },
+      "reviewed_on": {
+        "type": "string",
+        "pattern": "[0-9]{4}-[0-9]{2}-[0-9]{2}"
+      },
+      "source_urls": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "https://www.formula1.com/en/results/2012/races/10/australia/qualifying",
+            "https://www.formula1.com/en/results/2012/drivers",
+            "https://www.formula1.com/en/results/2012/team",
+            "https://www.formula1.com/en/results/2012/races/20/italy/race-result"
+          ]
+        },
+        "uniqueItems": true
+      },
+      "rights_state": {
+        "type": "string",
+        "enum": [
+          "UNVERIFIED"
+        ]
+      },
+      "usage": {
+        "type": "string",
+        "enum": [
+          "RESEARCH_ONLY"
+        ]
+      },
+      "opening_scope": {
+        "type": "string",
+        "enum": [
+          "AUSTRALIA_QUALIFYING_PARTICIPANTS"
+        ]
+      },
+      "teams": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "historical\\.2012\\.team\\.[a-z0-9-]+"
+            },
+            "native_name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "reference_name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "drivers": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "historical\\.2012\\.driver\\.[a-z0-9-]+"
+                  },
+                  "native_name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "reference_code": {
+                    "type": "string",
+                    "pattern": "[A-Z]{3}"
+                  }
+                },
+                "required": [
+                  "id",
+                  "native_name",
+                  "reference_code"
+                ],
+                "additionalProperties": false
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "id",
+            "native_name",
+            "reference_name",
+            "drivers"
+          ],
+          "additionalProperties": false
+        },
+        "uniqueItems": true
+      },
+      "additional_participants": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "historical\\.2012\\.driver\\.[a-z0-9-]+"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "reference_code": {
+              "type": "string",
+              "pattern": "[A-Z]{3}"
+            },
+            "team_id": {
+              "type": "string",
+              "pattern": "historical\\.2012\\.team\\.[a-z0-9-]+"
+            },
+            "observed_round": {
+              "type": "integer"
+            },
+            "replaces_driver_id": {
+              "type": "string",
+              "pattern": "historical\\.2012\\.driver\\.[a-z0-9-]+"
+            },
+            "source_url": {
+              "type": "string",
+              "enum": [
+                "https://www.formula1.com/en/results/2012/races/20/italy/race-result"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "reference_code",
+            "team_id",
+            "observed_round",
+            "replaces_driver_id",
+            "source_url"
+          ],
+          "additionalProperties": false
+        },
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "contract",
+      "season",
+      "source_revision",
+      "reviewed_on",
+      "source_urls",
+      "rights_state",
+      "usage",
+      "opening_scope",
+      "teams",
+      "additional_participants"
+    ],
+    "additionalProperties": false
   }
 }
