@@ -823,6 +823,17 @@
       "scope": "metadata",
       "state": "PROPOSED_BINDING",
       "note": "Season-scoped research identity mapping only; no native ID migration or rights grant"
+    },
+    {
+      "id": "historical-provenance.v1",
+      "steward": "data-center",
+      "consumers": [
+        "foundation",
+        "content-registry"
+      ],
+      "scope": "metadata",
+      "state": "PROPOSED_BINDING",
+      "note": "Reference lineage and negative rights gate; never grants permission or authorizes distribution"
     }
   ]
 }

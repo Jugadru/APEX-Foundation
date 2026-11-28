@@ -1,0 +1,43 @@
+{
+  "contract": "historical-provenance.v1",
+  "source_revision": "561b19d105b3c1c4d19254ee158538095bf5b30f",
+  "reviewed_on": "2026-11-28",
+  "policy_url": "https://www.formula1.com/en/information/guidelines.4EOKE9RRqevL4niTK9kWyt",
+  "policy_review": "RESTRICTIONS_OBSERVED_NOT_LEGAL_CLEARANCE",
+  "entries": [
+    {
+      "scope": "CALENDAR",
+      "reference_path": "docs/data/historical-2012-calendar.json",
+      "reference_git_blob": "a901c3ff16d13ef0ab62bfb5f7eb821c066246ab",
+      "source_urls": [
+        "https://www.formula1.com/en/results/2012/races"
+      ],
+      "rights_state": "UNVERIFIED",
+      "usage": "RESEARCH_ONLY",
+      "distribution": "BLOCKED",
+      "runtime_adoption": "BLOCKED",
+      "evidence_kind": "MANUAL_FACT_CHECK"
+    },
+    {
+      "scope": "ROSTER",
+      "reference_path": "docs/data/historical-2012-roster.json",
+      "reference_git_blob": "1ee24edf56fe469927873a09567cba19610df449",
+      "source_urls": [
+        "https://www.formula1.com/en/results/2012/races/10/australia/qualifying",
+        "https://www.formula1.com/en/results/2012/drivers",
+        "https://www.formula1.com/en/results/2012/team",
+        "https://www.formula1.com/en/results/2012/races/20/italy/race-result"
+      ],
+      "rights_state": "UNVERIFIED",
+      "usage": "RESEARCH_ONLY",
+      "distribution": "BLOCKED",
+      "runtime_adoption": "BLOCKED",
+      "evidence_kind": "MANUAL_FACT_CHECK"
+    }
+  ],
+  "blocked_reasons": [
+    "RIGHTS_UNVERIFIED",
+    "PUBLIC_DISTRIBUTION_NOT_APPROVED",
+    "NATIVE_ACCEPTANCE_NOT_RUN"
+  ]
+}

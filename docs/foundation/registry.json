@@ -136,7 +136,8 @@
       ],
       "entrypoints": [
         "tools/apex_data_center.py",
-        "tools/apex_historical_pilot.py"
+        "tools/apex_historical_pilot.py",
+        "tools/apex_historical_provenance.py"
       ]
     },
     {
@@ -1994,6 +1995,10 @@
     },
     {
       "id": "historical-roster-reference.v1",
+      "status": "active"
+    },
+    {
+      "id": "historical-provenance.v1",
       "status": "active"
     }
   ]
