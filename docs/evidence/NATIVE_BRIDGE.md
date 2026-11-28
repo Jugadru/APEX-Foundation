@@ -17,3 +17,7 @@ Same explicit CLI, separate closed receipt `core2-fast-artifact-receipt.v1`. Ver
 ## Foundation legacy CI archives
 
 Two distinct scopes: contracts and minimum interpreter. Check exact external receipt identity, archive length and SHA-256, safe flat members, CRC, Python version, final unittest summary and distinct individual successes. Contracts require the two successful metadata verification reports; minimum interpreter requires exact known five members. Historical archives do not embed their own checkout SHA; `embedded_revision_verified` stays false. Receipt authenticity and live attestation also remain false. Six synthetic tests. Example receipts describe artifacts 15261980240 and 15261639026 of run 46140346452; real archive verification remains NOT_RUN.
+
+## Unified scoped summary
+
+`python3 tools/apex_native_evidence_summary.py --input RECEIPT ZIP EXPECTED_SHA` (repeat for up to four scopes). Every supplied archive is checked through the real dispatcher. Missing scopes are NOT_RUN, failed checks FAIL, only all four consistent local checks PASS. Duplicate scope is invalid. Foundation jobs must agree on externally supplied revision, run, attempt and observed test count and have distinct artifact IDs. All authority flags remain false. Different engine revisions are not treated as sporting equivalence. Five synthetic orchestration tests use stubbed verifier outcomes; the underlying archive verifiers have separate byte-level tests. No automatic archive download or source pin change.

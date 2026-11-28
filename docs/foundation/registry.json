@@ -275,7 +275,8 @@
         "tools/apex_evidence.py",
         "tools/apex_native_evidence.py",
         "tools/apex_core2_archive.py",
-        "tools/apex_foundation_archive.py"
+        "tools/apex_foundation_archive.py",
+        "tools/apex_native_evidence_summary.py"
       ]
     },
     {
