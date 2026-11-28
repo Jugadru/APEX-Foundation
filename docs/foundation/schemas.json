@@ -2990,5 +2990,405 @@
       "python"
     ],
     "additionalProperties": false
+  },
+  "historical-calendar-reference.v1": {
+    "type": "object",
+    "properties": {
+      "contract": {
+        "type": "string",
+        "enum": [
+          "historical-calendar-reference.v1"
+        ]
+      },
+      "season": {
+        "type": "integer"
+      },
+      "source_url": {
+        "type": "string",
+        "enum": [
+          "https://www.formula1.com/en/results/2012/races"
+        ]
+      },
+      "reviewed_on": {
+        "type": "string",
+        "pattern": "[0-9]{4}-[0-9]{2}-[0-9]{2}"
+      },
+      "source_kind": {
+        "type": "string",
+        "enum": [
+          "MANUAL_FACT_CHECK"
+        ]
+      },
+      "rights_state": {
+        "type": "string",
+        "enum": [
+          "UNVERIFIED"
+        ]
+      },
+      "usage": {
+        "type": "string",
+        "enum": [
+          "RESEARCH_ONLY"
+        ]
+      },
+      "lap_semantics": {
+        "type": "string",
+        "enum": [
+          "WINNER_COMPLETED_LAPS"
+        ]
+      },
+      "source_revision": {
+        "type": "string",
+        "pattern": "[0-9a-f]{40}"
+      },
+      "rounds": {
+        "type": "array",
+        "uniqueItems": true,
+        "items": {
+          "type": "object",
+          "properties": {
+            "round": {
+              "type": "integer"
+            },
+            "code": {
+              "type": "string",
+              "pattern": "[A-Z]{3}"
+            },
+            "date": {
+              "type": "string",
+              "pattern": "2012-[0-9]{2}-[0-9]{2}"
+            },
+            "winner_laps": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "round",
+            "code",
+            "date",
+            "winner_laps"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "contract",
+      "season",
+      "source_url",
+      "reviewed_on",
+      "source_kind",
+      "rights_state",
+      "usage",
+      "lap_semantics",
+      "source_revision",
+      "rounds"
+    ],
+    "additionalProperties": false
+  },
+  "historical-roster-reference.v1": {
+    "type": "object",
+    "properties": {
+      "contract": {
+        "type": "string",
+        "enum": [
+          "historical-roster-reference.v1"
+        ]
+      },
+      "season": {
+        "type": "integer"
+      },
+      "source_revision": {
+        "type": "string",
+        "pattern": "[0-9a-f]{40}"
+      },
+      "reviewed_on": {
+        "type": "string",
+        "pattern": "[0-9]{4}-[0-9]{2}-[0-9]{2}"
+      },
+      "source_urls": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "https://www.formula1.com/en/results/2012/races/10/australia/qualifying",
+            "https://www.formula1.com/en/results/2012/drivers",
+            "https://www.formula1.com/en/results/2012/team",
+            "https://www.formula1.com/en/results/2012/races/20/italy/race-result"
+          ]
+        },
+        "uniqueItems": true
+      },
+      "rights_state": {
+        "type": "string",
+        "enum": [
+          "UNVERIFIED"
+        ]
+      },
+      "usage": {
+        "type": "string",
+        "enum": [
+          "RESEARCH_ONLY"
+        ]
+      },
+      "opening_scope": {
+        "type": "string",
+        "enum": [
+          "AUSTRALIA_QUALIFYING_PARTICIPANTS"
+        ]
+      },
+      "teams": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "historical\\.2012\\.team\\.[a-z0-9-]+"
+            },
+            "native_name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "reference_name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "drivers": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "historical\\.2012\\.driver\\.[a-z0-9-]+"
+                  },
+                  "native_name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "reference_code": {
+                    "type": "string",
+                    "pattern": "[A-Z]{3}"
+                  }
+                },
+                "required": [
+                  "id",
+                  "native_name",
+                  "reference_code"
+                ],
+                "additionalProperties": false
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "id",
+            "native_name",
+            "reference_name",
+            "drivers"
+          ],
+          "additionalProperties": false
+        },
+        "uniqueItems": true
+      },
+      "additional_participants": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "historical\\.2012\\.driver\\.[a-z0-9-]+"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "reference_code": {
+              "type": "string",
+              "pattern": "[A-Z]{3}"
+            },
+            "team_id": {
+              "type": "string",
+              "pattern": "historical\\.2012\\.team\\.[a-z0-9-]+"
+            },
+            "observed_round": {
+              "type": "integer"
+            },
+            "replaces_driver_id": {
+              "type": "string",
+              "pattern": "historical\\.2012\\.driver\\.[a-z0-9-]+"
+            },
+            "source_url": {
+              "type": "string",
+              "enum": [
+                "https://www.formula1.com/en/results/2012/races/20/italy/race-result"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "reference_code",
+            "team_id",
+            "observed_round",
+            "replaces_driver_id",
+            "source_url"
+          ],
+          "additionalProperties": false
+        },
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "contract",
+      "season",
+      "source_revision",
+      "reviewed_on",
+      "source_urls",
+      "rights_state",
+      "usage",
+      "opening_scope",
+      "teams",
+      "additional_participants"
+    ],
+    "additionalProperties": false
+  },
+  "historical-provenance.v1": {
+    "type": "object",
+    "properties": {
+      "contract": {
+        "type": "string",
+        "enum": [
+          "historical-provenance.v1"
+        ]
+      },
+      "source_revision": {
+        "type": "string",
+        "pattern": "[0-9a-f]{40}"
+      },
+      "reviewed_on": {
+        "type": "string",
+        "pattern": "[0-9]{4}-[0-9]{2}-[0-9]{2}"
+      },
+      "policy_url": {
+        "type": "string",
+        "enum": [
+          "https://www.formula1.com/en/information/guidelines.4EOKE9RRqevL4niTK9kWyt"
+        ]
+      },
+      "policy_review": {
+        "type": "string",
+        "enum": [
+          "RESTRICTIONS_OBSERVED_NOT_LEGAL_CLEARANCE"
+        ]
+      },
+      "entries": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "scope": {
+              "type": "string",
+              "enum": [
+                "CALENDAR",
+                "ROSTER"
+              ]
+            },
+            "reference_path": {
+              "type": "string",
+              "enum": [
+                "docs/data/historical-2012-calendar.json",
+                "docs/data/historical-2012-roster.json"
+              ]
+            },
+            "reference_git_blob": {
+              "type": "string",
+              "pattern": "[0-9a-f]{40}"
+            },
+            "source_urls": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "https://www.formula1.com/en/results/2012/races",
+                  "https://www.formula1.com/en/results/2012/races/10/australia/qualifying",
+                  "https://www.formula1.com/en/results/2012/drivers",
+                  "https://www.formula1.com/en/results/2012/team",
+                  "https://www.formula1.com/en/results/2012/races/20/italy/race-result"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "rights_state": {
+              "type": "string",
+              "enum": [
+                "UNVERIFIED"
+              ]
+            },
+            "usage": {
+              "type": "string",
+              "enum": [
+                "RESEARCH_ONLY"
+              ]
+            },
+            "distribution": {
+              "type": "string",
+              "enum": [
+                "BLOCKED"
+              ]
+            },
+            "runtime_adoption": {
+              "type": "string",
+              "enum": [
+                "BLOCKED"
+              ]
+            },
+            "evidence_kind": {
+              "type": "string",
+              "enum": [
+                "MANUAL_FACT_CHECK"
+              ]
+            }
+          },
+          "required": [
+            "scope",
+            "reference_path",
+            "reference_git_blob",
+            "source_urls",
+            "rights_state",
+            "usage",
+            "distribution",
+            "runtime_adoption",
+            "evidence_kind"
+          ],
+          "additionalProperties": false
+        },
+        "uniqueItems": true
+      },
+      "blocked_reasons": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "RIGHTS_UNVERIFIED",
+            "PUBLIC_DISTRIBUTION_NOT_APPROVED",
+            "NATIVE_ACCEPTANCE_NOT_RUN"
+          ]
+        },
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "contract",
+      "source_revision",
+      "reviewed_on",
+      "policy_url",
+      "policy_review",
+      "entries",
+      "blocked_reasons"
+    ],
+    "additionalProperties": false
   }
 }
