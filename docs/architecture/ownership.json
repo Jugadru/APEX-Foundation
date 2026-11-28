@@ -834,6 +834,19 @@
       "scope": "metadata",
       "state": "PROPOSED_BINDING",
       "note": "Reference lineage and negative rights gate; never grants permission or authorizes distribution"
+    },
+    {
+      "id": "native-config-reference.v1",
+      "steward": "configuration-management",
+      "consumers": [
+        "foundation",
+        "core2",
+        "hyper",
+        "persistence-management"
+      ],
+      "scope": "metadata",
+      "state": "PROPOSED_BINDING",
+      "note": "Exact static project settings inspection only, no authority transfer"
     }
   ]
 }

@@ -123,7 +123,7 @@ jobs:
           git -C "$source_dir" config remote.origin.partialclonefilter blob:none
           git -C "$source_dir" config core.sparseCheckout true
           git -C "$source_dir" config core.sparseCheckoutCone false
-          printf '%s\n' /tools/apex_foundation_metadata.py /data/season_2012.json /data/teams.json > "$source_dir/.git/info/sparse-checkout"
+          printf '%s\n' /tools/apex_foundation_metadata.py /data/season_2012.json /data/teams.json /project.godot > "$source_dir/.git/info/sparse-checkout"
           git -C "$source_dir" -c protocol.version=2 fetch --no-tags --depth=1 --filter=blob:none origin "$consumer_sha"
           git -C "$source_dir" checkout --detach FETCH_HEAD
           test "$(git -C "$source_dir" rev-parse HEAD)" = "$consumer_sha"
@@ -132,6 +132,7 @@ jobs:
           python3 tools/apex_historical_pilot.py "$RUNNER_TEMP/core2-metadata.json" --revision "$consumer_sha" --source-root "$source_dir" | tee ci-results/historical-pilot.json
           python3 tools/apex_historical_roster.py "$RUNNER_TEMP/core2-metadata.json" --revision "$consumer_sha" --source-root "$source_dir" | tee ci-results/historical-roster.json
           python3 tools/apex_historical_provenance.py "$RUNNER_TEMP/core2-metadata.json" --revision "$consumer_sha" --source-root "$source_dir" | tee ci-results/historical-provenance.json
+          python3 tools/apex_native_config.py core2 --source-root "$source_dir" | tee ci-results/core2-native-config.json
       - name: Verify Hyper integrated metadata from exact public revision
         shell: bash
         run: |
@@ -145,12 +146,13 @@ jobs:
           git -C "$source_dir" config remote.origin.partialclonefilter blob:none
           git -C "$source_dir" config core.sparseCheckout true
           git -C "$source_dir" config core.sparseCheckoutCone false
-          printf '%s\n' /tools/apex_hyper_metadata.py /lab/longitudinal/experimental/hyper22/longitudinal_adapter.gd /lab/longitudinal/experimental/hyper22/longitudinal_primitives.gd /lab/longitudinal/tests/hyper22_longitudinal_adapter_test.gd > "$source_dir/.git/info/sparse-checkout"
+          printf '%s\n' /tools/apex_hyper_metadata.py /lab/longitudinal/experimental/hyper22/longitudinal_adapter.gd /lab/longitudinal/experimental/hyper22/longitudinal_primitives.gd /lab/longitudinal/tests/hyper22_longitudinal_adapter_test.gd /game/project.godot > "$source_dir/.git/info/sparse-checkout"
           git -C "$source_dir" -c protocol.version=2 fetch --no-tags --depth=1 --filter=blob:none origin "$consumer_sha"
           git -C "$source_dir" checkout --detach FETCH_HEAD
           test "$(git -C "$source_dir" rev-parse HEAD)" = "$consumer_sha"
           python3 "$source_dir/tools/apex_hyper_metadata.py" > "$RUNNER_TEMP/hyper-metadata.json"
           python3 tools/apex_hyper_metadata.py "$RUNNER_TEMP/hyper-metadata.json" --revision "$consumer_sha" --source-root "$source_dir" | tee ci-results/hyper-adapter-verification.json
+          python3 tools/apex_native_config.py hyper --source-root "$source_dir" | tee ci-results/hyper-native-config.json
       - name: Retain validation logs
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

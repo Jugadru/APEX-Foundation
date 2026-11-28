@@ -15,9 +15,9 @@ class ArchitectureTests(unittest.TestCase):
 
     def test_coverage(self):
         s=self.arch.stats()
-        self.assertEqual((s["modules"],s["capabilities"],s["active_contracts"],s["deferred_contracts"]),(24,73,43,10))
+        self.assertEqual((s["modules"],s["capabilities"],s["active_contracts"],s["deferred_contracts"]),(24,74,44,10))
         self.assertEqual(s["pinned_external_repositories"],3)
-        self.assertEqual(s["candidate_contract_bindings"],53)
+        self.assertEqual(s["candidate_contract_bindings"],54)
         self.assertFalse(s["runtime_verified"])
         self.assertEqual(s["fingerprint"],a.load().fingerprint)
 
@@ -85,10 +85,10 @@ class ArchitectureTests(unittest.TestCase):
         report=self.arch.contract_diff()
         self.assertEqual(report["status"],"PASS")
         self.assertEqual(sum(x["state"]=="UNCHANGED" for x in report["contracts"]),35)
-        self.assertEqual(sum(x["state"]=="ADDED" for x in report["contracts"]),8
+        self.assertEqual(sum(x["state"]=="ADDED" for x in report["contracts"]),9
         )
         self.assertEqual({x["id"] for x in report["contracts"] if x["state"]=="ADDED"},
-                         {"core2-metadata.v1", "hyper-metadata.v1", "native-artifact-receipt.v1", "core2-fast-artifact-receipt.v1", "foundation-ci-artifact-receipt.v1", "historical-calendar-reference.v1", "historical-roster-reference.v1", "historical-provenance.v1"})
+                         {"core2-metadata.v1", "hyper-metadata.v1", "native-artifact-receipt.v1", "core2-fast-artifact-receipt.v1", "foundation-ci-artifact-receipt.v1", "historical-calendar-reference.v1", "historical-roster-reference.v1", "historical-provenance.v1", "native-config-reference.v1"})
         arch=copy.deepcopy(self.arch)
         arch.schemas["module.v1"]["properties"]["name"]["minLength"]=2
         self.assertEqual(arch.contract_diff()["status"],"BLOCKED")

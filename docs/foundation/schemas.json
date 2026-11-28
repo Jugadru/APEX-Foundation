@@ -3390,5 +3390,104 @@
       "blocked_reasons"
     ],
     "additionalProperties": false
+  },
+  "native-config-reference.v1": {
+    "type": "object",
+    "properties": {
+      "contract": {
+        "type": "string",
+        "enum": [
+          "native-config-reference.v1"
+        ]
+      },
+      "entries": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "consumer": {
+              "type": "string",
+              "enum": [
+                "core2",
+                "hyper"
+              ]
+            },
+            "repository": {
+              "type": "string",
+              "enum": [
+                "Jugadru/APEX-Simulation",
+                "Jugadru/APEX-Hyper-Engine"
+              ]
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "[0-9a-f]{40}"
+            },
+            "path": {
+              "type": "string",
+              "enum": [
+                "project.godot",
+                "game/project.godot"
+              ]
+            },
+            "git_blob": {
+              "type": "string",
+              "pattern": "[0-9a-f]{40}"
+            },
+            "settings": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "pattern": "[a-zA-Z0-9_./-]+"
+                  },
+                  "literal": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "key",
+                  "literal"
+                ],
+                "additionalProperties": false
+              },
+              "uniqueItems": true
+            },
+            "usage": {
+              "type": "string",
+              "enum": [
+                "READ_ONLY"
+              ]
+            },
+            "runtime_adoption": {
+              "type": "string",
+              "enum": [
+                "BLOCKED"
+              ]
+            }
+          },
+          "required": [
+            "consumer",
+            "repository",
+            "revision",
+            "path",
+            "git_blob",
+            "settings",
+            "usage",
+            "runtime_adoption"
+          ],
+          "additionalProperties": false
+        },
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "contract",
+      "entries"
+    ],
+    "additionalProperties": false
   }
 }

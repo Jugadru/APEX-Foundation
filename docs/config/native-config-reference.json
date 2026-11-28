@@ -1,0 +1,127 @@
+{
+  "contract": "native-config-reference.v1",
+  "entries": [
+    {
+      "consumer": "core2",
+      "repository": "Jugadru/APEX-Simulation",
+      "revision": "561b19d105b3c1c4d19254ee158538095bf5b30f",
+      "path": "project.godot",
+      "git_blob": "b690ba1b45e790128f38bfbff9ffc060a50b69a6",
+      "settings": [
+        {
+          "key": "config_version",
+          "literal": "5"
+        },
+        {
+          "key": "application/config/use_custom_user_dir",
+          "literal": "true"
+        },
+        {
+          "key": "application/config/custom_user_dir_name",
+          "literal": "\"APEX_0650_SOUL_STAFF\""
+        },
+        {
+          "key": "application/config/features",
+          "literal": "PackedStringArray(\"4.7\")"
+        },
+        {
+          "key": "display/window/size/viewport_width",
+          "literal": "1920"
+        },
+        {
+          "key": "display/window/size/viewport_height",
+          "literal": "1080"
+        },
+        {
+          "key": "display/window/size/window_width_override",
+          "literal": "1600"
+        },
+        {
+          "key": "display/window/size/window_height_override",
+          "literal": "900"
+        },
+        {
+          "key": "display/window/stretch/mode",
+          "literal": "\"canvas_items\""
+        },
+        {
+          "key": "physics/2d/default_gravity",
+          "literal": "0.0"
+        },
+        {
+          "key": "rendering/renderer/rendering_method",
+          "literal": "\"forward_plus\""
+        },
+        {
+          "key": "rendering/renderer/rendering_method.mobile",
+          "literal": "\"gl_compatibility\""
+        }
+      ],
+      "usage": "READ_ONLY",
+      "runtime_adoption": "BLOCKED"
+    },
+    {
+      "consumer": "hyper",
+      "repository": "Jugadru/APEX-Hyper-Engine",
+      "revision": "67c0f449e31e181a8bcbc8d47040d799463b3cd5",
+      "path": "game/project.godot",
+      "git_blob": "12d3c64aeae93fa391d263b576fa86da75d1f04e",
+      "settings": [
+        {
+          "key": "config_version",
+          "literal": "5"
+        },
+        {
+          "key": "application/config/use_custom_user_dir",
+          "literal": "true"
+        },
+        {
+          "key": "application/config/custom_user_dir_name",
+          "literal": "\"APEX_0650_SOUL_STAFF\""
+        },
+        {
+          "key": "application/config/features",
+          "literal": "PackedStringArray(\"4.7\")"
+        },
+        {
+          "key": "display/window/size/viewport_width",
+          "literal": "1920"
+        },
+        {
+          "key": "display/window/size/viewport_height",
+          "literal": "1080"
+        },
+        {
+          "key": "display/window/size/window_width_override",
+          "literal": "1600"
+        },
+        {
+          "key": "display/window/size/window_height_override",
+          "literal": "900"
+        },
+        {
+          "key": "display/window/stretch/mode",
+          "literal": "\"canvas_items\""
+        },
+        {
+          "key": "physics/2d/default_gravity",
+          "literal": "0.0"
+        },
+        {
+          "key": "rendering/renderer/rendering_method",
+          "literal": "\"forward_plus\""
+        },
+        {
+          "key": "rendering/renderer/rendering_method.mobile",
+          "literal": "\"gl_compatibility\""
+        },
+        {
+          "key": "apex2/primary_controller",
+          "literal": "true"
+        }
+      ],
+      "usage": "READ_ONLY",
+      "runtime_adoption": "BLOCKED"
+    }
+  ]
+}
