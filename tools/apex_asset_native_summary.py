@@ -11,6 +11,7 @@ import sys
 import apex_core2_metadata as core
 import apex_foundation_registry as registry
 import apex_asset_producer as producer
+from apex_asset_archive import verify_archive
 
 ROOT = Path(__file__).resolve().parents[1]
 REFERENCE = ROOT / "docs/assets/native-summary-reference.json"
@@ -101,7 +102,7 @@ def read_exact(root, revision, rel, expected, limit):
     return raw
 
 
-def audit(reference,schema,tested,candidate):
+def audit(reference,schema,tested,candidate,archive=None):
     registry.check(reference,schema)
     tested=checkout(tested,reference["tested_revision"])
     candidate=checkout(candidate,reference["candidate_revision"])
@@ -113,7 +114,7 @@ def audit(reference,schema,tested,candidate):
         left=read_exact(tested,reference["tested_revision"],rel,expected,2*1024*1024)
         right=read_exact(candidate,reference["candidate_revision"],rel,expected,2*1024*1024)
         require(left==right,"source bytes differ")
-    return {"status":"PASS","scope":"historical summary consistency and exact source blobs only",
+    result = {"status":"PASS","scope":"historical summary consistency and exact source blobs only",
             "tested_revision":reference["tested_revision"],"candidate_revision":reference["candidate_revision"],
             "summary_git_blob":reference["summary_git_blob"],"summary_sha256":hashlib.sha256(raw).hexdigest(),
             "matching_source_blobs_per_revision":len(SOURCE_PATHS),"reported_variants":len(EXPECTED),
@@ -122,17 +123,22 @@ def audit(reference,schema,tested,candidate):
             "raw_artifacts_verified":False,"native_execution_repeated":False,"visual_qa_verified":False,
             "uv2_acceptance_verified":False,"physical_gpu_verified":False,"promotion":"BLOCKED",
             "execution_authorized":False,"release_authorized":False}
+    if archive is not None:
+        result.update(verify_archive(archive,data))
+        result["scope"] = "historical summary, exact source blobs and archive byte integrity only"
+    return result
 
 
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--tested",required=True,type=Path)
     p.add_argument("--candidate",required=True,type=Path)
+    p.add_argument("--archive",type=Path,help="optional original historical ZIP; never authorizes release")
     a=p.parse_args(argv)
     try:
         _,schemas=registry.load_registry()
         ref=core.parse(core.load_bytes(REFERENCE,16384))
-        print(json.dumps(audit(ref,schemas["asset-native-summary-reference.v1"],a.tested,a.candidate),indent=2))
+        print(json.dumps(audit(ref,schemas["asset-native-summary-reference.v1"],a.tested,a.candidate,a.archive),indent=2))
         return 0
     except (ValueError,TypeError,KeyError,OSError,UnicodeError,subprocess.SubprocessError,RecursionError) as exc:
         print(json.dumps({"status":"FAIL","error":str(exc)[:250],"execution_authorized":False}),file=sys.stderr)
