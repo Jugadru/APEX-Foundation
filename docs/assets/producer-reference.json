@@ -1,0 +1,117 @@
+{
+  "contract": "asset-producer-reference.v1",
+  "repository": "Jugadru/apex-asset-factory",
+  "entries": [
+    {
+      "version": "0.1.5",
+      "revision": "bfcbe2f6231007ec29a4ace89dd0d98fffb43b9a",
+      "run_id": 46061181641,
+      "classification": "MAIN_REFERENCE",
+      "files": [
+        {
+          "path": "VERSION",
+          "git_blob": "9faa1b7a7339db85692f91ad4b922554624a3ef7"
+        },
+        {
+          "path": ".github/workflows/contracts.yml",
+          "git_blob": "dc922448383f996f00cdb42d328501295ef3e395"
+        },
+        {
+          "path": "tools/asset_factory/build.py",
+          "git_blob": "6b2d9897e8d260b676a392eb04447c70dd3e91cb"
+        },
+        {
+          "path": "tools/asset_factory/validate_glb.py",
+          "git_blob": "491038e4016149cde8db12e794b49253b4ac04a2"
+        },
+        {
+          "path": "tools/asset_factory/bridge.py",
+          "git_blob": "f12a69af45be7e977ca009cde813dd0ebd2a1092"
+        },
+        {
+          "path": "tools/asset_factory/registry.py",
+          "git_blob": "97f64f92accf46faf02cfd3e7c727f39d2c52d82"
+        },
+        {
+          "path": "tools/asset_factory/staging.gd",
+          "git_blob": "43341f01fa6cd1a367541c8951ea0842ad99e700"
+        }
+      ]
+    },
+    {
+      "version": "0.3.0.2",
+      "revision": "79a44ec7f99d4a453a1936f89ec3825bbc4720d9",
+      "run_id": 46085964299,
+      "classification": "UNMERGED_CANDIDATE",
+      "files": [
+        {
+          "path": "VERSION",
+          "git_blob": "b4768330d099581ce11b0b60f33cbfdaf3df15fa"
+        },
+        {
+          "path": ".github/workflows/contracts.yml",
+          "git_blob": "381956ee014c93ba3b1dd4b205640883e3f93717"
+        },
+        {
+          "path": "tools/asset_factory/build.py",
+          "git_blob": "a9af3510e915f3659d586896a41d4585e567c7bf"
+        },
+        {
+          "path": "tools/asset_factory/validate_glb.py",
+          "git_blob": "491038e4016149cde8db12e794b49253b4ac04a2"
+        },
+        {
+          "path": "tools/asset_factory/bridge.py",
+          "git_blob": "f12a69af45be7e977ca009cde813dd0ebd2a1092"
+        },
+        {
+          "path": "tools/asset_factory/registry.py",
+          "git_blob": "3ce57c07917d2303208c8ace993fa065b2d46083"
+        },
+        {
+          "path": "tools/asset_factory/staging.gd",
+          "git_blob": "43341f01fa6cd1a367541c8951ea0842ad99e700"
+        },
+        {
+          "path": "tools/asset_factory/stage_pbr.py",
+          "git_blob": "d0eeab2270297e5ba8820b743c1bf28a1dad702c"
+        },
+        {
+          "path": "tools/asset_factory/pbr_blender.py",
+          "git_blob": "2806017d95c662ef0ee674a37c734652313cc73e"
+        },
+        {
+          "path": "tools/asset_factory/pbr_godot.gd",
+          "git_blob": "6b2349edf778d9e0ca63b081d6598f3d6e7d4604"
+        },
+        {
+          "path": "tools/asset_factory/lod.py",
+          "git_blob": "26ad820fd20a10bd7706bd2a65eba8f74ab4b723"
+        },
+        {
+          "path": "tools/asset_factory/uv_repair.py",
+          "git_blob": "465dc412028f219bb7b1504bb47c570f00a16491"
+        },
+        {
+          "path": "tools/asset_factory/normal_detail.py",
+          "git_blob": "1594e577b2ac65a754c16b2eb9b884d1c6cb2a5c"
+        },
+        {
+          "path": "tools/asset_factory/material_factory.py",
+          "git_blob": "ebd24cc09d586cec4c9b65a22b0ae98bb039864a"
+        },
+        {
+          "path": "tools/asset_factory/request_v7.schema.json",
+          "git_blob": "71e4fe73615401260518b153e25a4d2829bfa711"
+        },
+        {
+          "path": "tools/asset_factory/request_v8.schema.json",
+          "git_blob": "f843a85c08f0a135c73f9b373b181c06cf87c3b0"
+        }
+      ]
+    }
+  ],
+  "excluded_revision": "e99d92c9f561fb85a4a1cfbd17fcb31deb50521b",
+  "excluded_reason": "UV2_CANDIDATE_NOT_HOMOLOGATED",
+  "adoption": "BLOCKED"
+}
