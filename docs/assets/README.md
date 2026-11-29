@@ -9,3 +9,7 @@ The pinned v0.3.0.2 summary at `cbab37e3077e62b697700eb037dc07311f9ecd2e` refers
 ## Optional historical ZIP byte audit
 
 Supply the original private ZIP with `--archive /path/to/original.zip` to the existing native summary CLI, alongside the two exact checkout paths. The auditor checks the pinned archive byte count and SHA-256, CRC and bounded member reads, file count, and unique digest matches for all six GLBs, six reports, three captures, the LOD log and original archived summary. Asset sizes are checked. It never extracts files or runs the producer. Paths, duplicates, encrypted entries and special files are rejected; conservative limits: 32 MiB archive, 128 MiB expanded, 512 entries. The seven additional unit tests use synthetic archives, not real vehicles. The original ZIP remains unavailable and native re-execution, visual QA, UV2 acceptance and promotion remain blocked. No new external repository writes.
+
+## Reproduction handoff
+
+See [native reproduction handoff](native-reproduction-handoff.md) for the independently inspected CI status, exact runtime mismatch and preserved six-case reproduction matrix. No new native evidence or promotion.
